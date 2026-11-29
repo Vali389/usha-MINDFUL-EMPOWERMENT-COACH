@@ -1,0 +1,47 @@
+<svg width="1440" height="600" viewBox="0 0 1440 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="aboutGlow" cx="50%" cy="30%" r="60%">
+      <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.22" />
+      <stop offset="50%" stop-color="#F59E0B" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#0C0A09" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="aboutSideGlow" cx="85%" cy="40%" r="40%">
+      <stop offset="0%" stop-color="#E5C158" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#0C0A09" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="goldLineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.35" />
+      <stop offset="50%" stop-color="#F59E0B" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#D4AF37" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <!-- Deep Obsidian Base -->
+  <rect width="1440" height="600" fill="#0C0A09" />
+  <rect width="1440" height="600" fill="url(#aboutGlow)" />
+  <rect width="1440" height="600" fill="url(#aboutSideGlow)" />
+
+  <!-- Sacred Geometry / Concentric Mandala Circles -->
+  <g opacity="0.18" stroke="url(#goldLineGrad)" stroke-width="1.2">
+    <circle cx="720" cy="180" r="120" stroke-dasharray="4 6" />
+    <circle cx="720" cy="180" r="220" />
+    <circle cx="720" cy="180" r="320" stroke-dasharray="8 8" />
+    <circle cx="720" cy="180" r="440" />
+    <circle cx="720" cy="180" r="560" stroke-dasharray="2 10" />
+    
+    <!-- Diagonal Ray Lines -->
+    <line x1="720" y1="0" x2="720" y2="600" />
+    <line x1="420" y1="0" x2="1020" y2="600" />
+    <line x1="1020" y1="0" x2="420" y2="600" />
+    <line x1="120" y1="180" x2="1320" y2="180" />
+  </g>
+
+  <!-- Golden Floating Starburst Points -->
+  <circle cx="280" cy="140" r="2" fill="#D4AF37" opacity="0.7" />
+  <circle cx="420" cy="280" r="2.5" fill="#F59E0B" opacity="0.6" />
+  <circle cx="850" cy="120" r="3" fill="#D4AF37" opacity="0.8" />
+  <circle cx="1150" cy="220" r="2" fill="#D4AF37" opacity="0.7" />
+  <circle cx="980" cy="340" r="1.5" fill="#E5C158" opacity="0.5" />
+  <circle cx="600" cy="90" r="2" fill="#D4AF37" opacity="0.8" />
+  <circle cx="1280" cy="110" r="2.5" fill="#F59E0B" opacity="0.6" />
+</svg>

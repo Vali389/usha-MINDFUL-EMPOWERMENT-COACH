@@ -22,24 +22,29 @@ export function Footer({ onOpenModal }: FooterProps) {
       <div className="pointer-events-none absolute -top-24 -right-24 h-96 w-96 rounded-full bg-gold/10 blur-[130px]" />
 
       <div className="relative mx-auto max-w-7xl px-5">
-        {/* PRE-FOOTER INVITATION CARD */}
-        <div className="mb-16 rounded-3xl border border-primary/30 bg-gradient-to-r from-card/90 via-secondary/80 to-card/90 p-8 sm:p-12 shadow-gold backdrop-blur-sm">
-          <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr] items-center">
+        {/* PRE-FOOTER INVITATION BANNER */}
+        <div className="relative mb-20 overflow-hidden rounded-3xl border border-primary/30 bg-gradient-to-br from-[#1a1510] via-card to-[#14100c] p-8 sm:p-12 lg:p-14 shadow-[0_15px_50px_-10px_rgba(212,175,55,0.2)]">
+          {/* Subtle Ambient Radial Highlight */}
+          <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-gold/15 blur-3xl" />
+          <div className="pointer-events-none absolute -left-20 -bottom-20 h-72 w-72 rounded-full bg-primary/10 blur-3xl" />
+
+          <div className="relative grid gap-8 lg:grid-cols-[1.4fr_1fr] items-center">
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+              <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-primary">
                 <Sparkles className="h-3.5 w-3.5" /> Start Your Journey Today
               </span>
-              <h3 className="mt-4 text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight">
+              <h3 className="mt-4 text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-foreground">
                 Ready to Transform Your <span className="text-gold">Mind, Art &amp; Future</span>?
               </h3>
               <p className="mt-3 text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl">
-                Whether you want to learn art, launch an art teaching career from home, or condition your mind for deep calm and focus, Usha Patta is here to guide you step-by-step.
+                Whether you want to master fine art, launch a home-based teaching career, or condition your mind for profound calm and clarity, Usha Patta is here to guide you every step of the way.
               </p>
             </div>
-            <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3 lg:justify-end">
+
+            <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3.5 lg:justify-end items-stretch sm:items-center">
               <button
                 onClick={() => onOpenModal("General Enrollment — Footer")}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-semibold text-primary-foreground shadow-gold transition hover:scale-[1.03] hover:brightness-110 w-full sm:w-auto text-center"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-gold px-8 py-3.5 text-sm font-bold text-primary-foreground shadow-gold transition duration-200 hover:scale-[1.03] hover:brightness-110 text-center"
               >
                 Enroll Now <ArrowRight className="h-4 w-4" />
               </button>
@@ -47,9 +52,10 @@ export function Footer({ onOpenModal }: FooterProps) {
                 href="https://wa.me/916300173482?text=Hello%20Usha%2C%20I%20would%20like%20to%20know%20more%20about%20your%20programs."
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-primary/40 bg-background/80 px-7 py-3.5 text-sm font-semibold text-foreground transition hover:bg-primary/10 w-full sm:w-auto text-center"
+                className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#25D366] px-7 py-3.5 text-sm font-bold text-white shadow-[0_4px_20px_rgba(37,211,102,0.35)] transition duration-200 hover:bg-[#20ba5a] hover:scale-[1.03] text-center"
               >
-                <WhatsAppIcon className="h-4 w-4" /> Chat on WhatsApp
+                <WhatsAppIcon className="h-5 w-5 fill-white shrink-0" />
+                <span>Chat on WhatsApp</span>
               </a>
             </div>
           </div>

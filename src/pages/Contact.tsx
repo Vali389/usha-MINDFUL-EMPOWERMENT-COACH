@@ -3,6 +3,7 @@ import {
   Sparkles, Mail, Phone, MapPin, Globe, ChevronDown, Clock, ShieldCheck, Heart
 } from "lucide-react";
 import { EnrollmentForm, WhatsAppIcon, WA_NUMBER } from "../components/EnrollmentForm";
+import bgContact from "../assets/bg-contact.svg";
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
@@ -68,15 +69,24 @@ export function ContactPage() {
 
   return (
     <div className="pt-28 pb-20">
-      {/* HEADER */}
-      <section className="mx-auto max-w-7xl px-5 py-12 text-center">
-        <Eyebrow>Direct Contact &amp; Enrollment</Eyebrow>
-        <h1 className="mt-5 text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
-          Get in Touch &amp; <span className="text-gold">Enroll</span>
-        </h1>
-        <p className="mt-4 max-w-2xl mx-auto text-base sm:text-lg text-muted-foreground leading-relaxed">
-          Have questions or ready to begin? Complete the form below to connect directly with Usha Patta on WhatsApp, or reach out through our official channels.
-        </p>
+      {/* HEADER WITH THEMED BACKGROUND BANNER */}
+      <section className="relative mx-auto max-w-7xl px-5 py-16 text-center overflow-hidden">
+        {/* Themed SVG Background Graphic */}
+        <div
+          className="pointer-events-none absolute inset-0 -top-10 opacity-60 bg-center bg-cover bg-no-repeat mix-blend-screen"
+          style={{ backgroundImage: `url(${bgContact})` }}
+        />
+        <div className="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[500px] w-[500px] rounded-full bg-gold/10 blur-[140px]" />
+
+        <div className="relative">
+          <Eyebrow>Direct Contact &amp; Enrollment</Eyebrow>
+          <h1 className="mt-5 text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
+            Get in Touch &amp; <span className="text-gold">Enroll</span>
+          </h1>
+          <p className="mt-4 max-w-2xl mx-auto text-base sm:text-lg text-muted-foreground leading-relaxed">
+            Have questions or ready to begin? Complete the form below to connect directly with Usha Patta on WhatsApp, or reach out through our official channels.
+          </p>
+        </div>
       </section>
 
       {/* FORM + CONTACT INFO GRID */}

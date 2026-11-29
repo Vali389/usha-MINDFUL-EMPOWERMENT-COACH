@@ -18,8 +18,9 @@ export function WhatsAppIcon({ className = "h-5 w-5" }: { className?: string }) 
       viewBox="0 0 24 24"
       fill="currentColor"
       className={className}
+      aria-hidden="true"
     >
-      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.669-.699c.969.54 1.836.82 2.791.82 3.181 0 5.767-2.586 5.768-5.766 0-3.18-2.587-5.766-5.768-5.766zm3.38 8.163c-.144.405-.837.773-1.168.823-.312.047-.696.069-2.227-.565-1.579-.653-2.618-2.273-2.697-2.378-.079-.106-.641-.853-.641-1.628 0-.775.405-1.156.55-1.312.144-.156.315-.195.42-.195.105 0 .211.001.303.006.097.005.228-.037.357.272.132.318.451 1.101.491 1.182.04.081.066.176.013.281-.053.106-.079.172-.158.264-.079.092-.166.205-.237.276-.079.079-.161.165-.069.323.092.158.409.675.877 1.092.603.537 1.111.704 1.269.783.158.079.251.066.345-.04.095-.106.405-.472.513-.633.108-.161.217-.135.365-.08.148.055.938.442 1.099.522.161.08.269.119.309.186.04.067.04.389-.104.794zm-3.38-10.335c-5.514 0-10 4.486-10 10 0 1.761.458 3.419 1.258 4.862l-1.289 4.708 4.846-1.27c1.393.759 2.977 1.19 4.685 1.19 5.514 0 10-4.486 10-10s-4.486-10-10-10zm0 18.2c-1.523 0-2.955-.411-4.188-1.13l-.3-.177-2.879.755.768-2.805-.194-.31c-.8-1.275-1.222-2.76-1.222-4.303 0-4.521 3.679-8.2 8.2-8.2 4.521 0 8.2 3.679 8.2 8.2 0 4.521-3.679 8.2-8.2 8.2z" />
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
     </svg>
   );
 }
@@ -321,22 +322,22 @@ function NeuroGym({ onEnroll }: EnrollProps) {
 
   const steps = [
     {
-      step: "01",
+      icon: Brain,
       title: "Cognitive Pattern Diagnosis",
       desc: "Identify individual subconscious triggers, stress anchors, and sleep-disrupting patterns with Usha's expert assessment.",
     },
     {
-      step: "02",
+      icon: Sparkles,
       title: "Customized Mental Conditioning",
       desc: "Engage in daily 15-20 minute guided mental drills, binaural-enhanced breathing, and neuro-meditations.",
     },
     {
-      step: "03",
+      icon: Zap,
       title: "Neuroplastic Rewiring",
       desc: "Replace reactive anxiety loops with automatic calm responses, creating permanent pathways of emotional strength.",
     },
     {
-      step: "04",
+      icon: Award,
       title: "Peak Mind Mastery & Living",
       desc: "Experience uninterrupted sleep, laser-sharp focus, creative breakthroughs, and joyous everyday living.",
     },
@@ -445,13 +446,26 @@ function NeuroGym({ onEnroll }: EnrollProps) {
           <h3 className="mt-4 text-2xl font-bold sm:text-3xl">How Neuro Gym <span className="text-gold">Conditions Your Brain</span></h3>
           <p className="mt-2 text-sm text-muted-foreground max-w-2xl mx-auto">A structured, accessible pathway to break free from subconscious anxiety loops and cultivate lasting emotional stability.</p>
         </div>
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {steps.map((s) => (
-            <div key={s.step} className="relative rounded-2xl border border-border bg-card/50 p-6 transition hover:border-primary/50 hover:bg-card">
-              <span className="font-display text-4xl font-black text-primary/30">{s.step}</span>
-              <h4 className="mt-3 text-lg font-bold">{s.title}</h4>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
-            </div>
+        <div className="grid gap-4 lg:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr] items-stretch">
+          {steps.map((s, idx) => (
+            <React.Fragment key={s.title}>
+              <div className="relative rounded-2xl border border-border bg-card/60 p-6 transition duration-300 hover:border-primary/50 hover:bg-card hover:-translate-y-1 shadow-sm flex flex-col justify-between">
+                <div>
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gold/15 text-primary">
+                    <s.icon className="h-5 w-5" />
+                  </div>
+                  <h4 className="mt-4 text-lg font-bold leading-snug">{s.title}</h4>
+                  <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
+                </div>
+              </div>
+              {idx < steps.length - 1 && (
+                <div className="flex items-center justify-center py-2 lg:py-0 self-center">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full border border-primary/40 bg-card text-gold shadow-gold">
+                    <ArrowRight className="h-5 w-5 transform rotate-90 lg:rotate-0" />
+                  </div>
+                </div>
+              )}
+            </React.Fragment>
           ))}
         </div>
       </Reveal>
@@ -692,23 +706,27 @@ function Footer({ onEnroll }: EnrollProps) {
 
       <div className="relative mx-auto max-w-7xl px-5">
         {/* PRE-FOOTER INVITATION CARD */}
-        <div className="mb-16 rounded-3xl border border-primary/30 bg-gradient-to-r from-card/90 via-secondary/80 to-card/90 p-8 sm:p-12 shadow-gold backdrop-blur-sm">
-          <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr] items-center">
+        {/* PRE-FOOTER INVITATION BANNER */}
+        <div className="relative mb-20 overflow-hidden rounded-3xl border border-primary/30 bg-gradient-to-br from-[#1a1510] via-card to-[#14100c] p-8 sm:p-12 lg:p-14 shadow-[0_15px_50px_-10px_rgba(212,175,55,0.2)]">
+          <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-gold/15 blur-3xl" />
+          <div className="pointer-events-none absolute -left-20 -bottom-20 h-72 w-72 rounded-full bg-primary/10 blur-3xl" />
+
+          <div className="relative grid gap-8 lg:grid-cols-[1.4fr_1fr] items-center">
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+              <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-primary">
                 <Sparkles className="h-3.5 w-3.5" /> Start Your Journey Today
               </span>
-              <h3 className="mt-4 text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight">
+              <h3 className="mt-4 text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-foreground">
                 Ready to Transform Your <span className="text-gold">Mind, Art &amp; Future</span>?
               </h3>
               <p className="mt-3 text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl">
                 Whether you want to learn art, launch an art teaching career from home, or condition your mind for deep calm and focus, Usha Patta is here to guide you step-by-step.
               </p>
             </div>
-            <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3 lg:justify-end">
+            <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3.5 lg:justify-end items-stretch sm:items-center">
               <button
                 onClick={() => onEnroll("General Enrollment — Footer")}
-                className={`${goldBtn} w-full sm:w-auto text-center`}
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-gold px-8 py-3.5 text-sm font-bold text-primary-foreground shadow-gold transition duration-200 hover:scale-[1.03] hover:brightness-110 text-center"
               >
                 Enroll Now <ArrowRight className="h-4 w-4" />
               </button>
@@ -716,9 +734,10 @@ function Footer({ onEnroll }: EnrollProps) {
                 href="https://wa.me/916300173482?text=Hello%20Usha%2C%20I%20would%20like%20to%20know%20more%20about%20your%20programs."
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-primary/40 bg-background/80 px-7 py-3.5 text-sm font-semibold text-foreground transition hover:bg-primary/10 w-full sm:w-auto text-center"
+                className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#25D366] px-7 py-3.5 text-sm font-bold text-white shadow-[0_4px_20px_rgba(37,211,102,0.35)] transition duration-200 hover:bg-[#20ba5a] hover:scale-[1.03] text-center"
               >
-                <WhatsAppIcon className="h-4 w-4" /> Chat on WhatsApp
+                <WhatsAppIcon className="h-5 w-5 fill-white shrink-0" />
+                <span>Chat on WhatsApp</span>
               </a>
             </div>
           </div>

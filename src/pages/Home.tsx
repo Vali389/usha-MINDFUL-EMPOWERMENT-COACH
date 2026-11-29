@@ -6,7 +6,7 @@ import {
 import portraitImg from "../assets/usha_portrait.jpg";
 import logoImg from "../assets/usha_logo.jpg";
 import { useRouter } from "../context/RouterContext";
-import { EnrollmentForm, WhatsAppIcon } from "../components/EnrollmentForm";
+import { WhatsAppIcon, WA_NUMBER } from "../components/EnrollmentForm";
 
 interface PageProps {
   onOpenModal: (course?: string) => void;
@@ -386,20 +386,56 @@ export function HomePage({ onOpenModal }: PageProps) {
         </div>
       </section>
 
-      {/* QUICK ENROLLMENT FORM SECTION */}
-      <section className="border-t border-border bg-card/30 py-24">
+      {/* FAST-TRACK ONBOARDING CALLOUT (NO FORM ON HOMEPAGE) */}
+      <section className="border-t border-border bg-gradient-to-b from-card/40 via-card/20 to-transparent py-24">
         <div className="mx-auto max-w-4xl px-5">
-          <SectionHead
-            eyebrow="Direct WhatsApp Onboarding"
-            title={
-              <>
-                Enroll in Seconds via <span className="text-gold">WhatsApp</span>
-              </>
-            }
-            sub="Fill out your details below and tap 'Continue on WhatsApp'. Your information will automatically open in a message to Usha Patta."
-          />
-          <div className="rounded-3xl border border-primary/40 bg-card p-6 sm:p-10 shadow-gold">
-            <EnrollmentForm />
+          <div className="relative overflow-hidden rounded-3xl border border-primary/40 bg-gradient-to-br from-card via-secondary/70 to-card p-8 sm:p-12 shadow-gold text-center">
+            <div className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-gold/15 blur-3xl" />
+            <div className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-primary/10 blur-3xl" />
+
+            <div className="relative">
+              <Eyebrow>Fast-Track Onboarding</Eyebrow>
+              <h2 className="mt-5 text-3xl font-extrabold sm:text-4xl lg:text-5xl">
+                Ready to Start Your <span className="text-gold">Transformation</span>?
+              </h2>
+              <p className="mt-4 max-w-xl mx-auto text-base text-muted-foreground leading-relaxed">
+                Connect directly with Usha Patta today. Whether you are stepping into art teaching, booking a child's batch, or starting your Neuro Gym reset, your personalized plan is one message away.
+              </p>
+
+              <div className="mt-9 flex flex-wrap justify-center gap-4">
+                <button
+                  onClick={() => onOpenModal("General Inquiry — Home CTA")}
+                  className={goldBtn}
+                >
+                  Enroll Now <ArrowRight className="h-4 w-4" />
+                </button>
+                <a
+                  href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Hello Usha, I am interested in joining your programs. Please share details.")}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#25D366] px-7 py-3.5 text-sm font-bold text-white shadow-[0_4px_20px_rgba(37,211,102,0.35)] transition duration-200 hover:bg-[#20ba5a] hover:scale-[1.03]"
+                >
+                  <WhatsAppIcon className="h-5 w-5 fill-white" />
+                  <span>Chat on WhatsApp</span>
+                </a>
+              </div>
+
+              {/* 3 Quick Confidence Badges */}
+              <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4 pt-8 border-t border-border/70 text-xs text-muted-foreground">
+                <div className="flex items-center justify-center gap-2">
+                  <Check className="h-4 w-4 text-primary shrink-0" />
+                  <span>100% Direct Mentor Access</span>
+                </div>
+                <div className="flex items-center justify-center gap-2">
+                  <Check className="h-4 w-4 text-primary shrink-0" />
+                  <span>Global Timezone Batches</span>
+                </div>
+                <div className="flex items-center justify-center gap-2">
+                  <Check className="h-4 w-4 text-primary shrink-0" />
+                  <span>Personalized Curriculum</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>

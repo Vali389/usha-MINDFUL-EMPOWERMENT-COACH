@@ -1,0 +1,31 @@
+<svg width="1440" height="600" viewBox="0 0 1440 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="contactGlow" cx="50%" cy="20%" r="70%">
+      <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.22" />
+      <stop offset="40%" stop-color="#F59E0B" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#0C0A09" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="goldRibbon" x1="0%" y1="0%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.05" />
+      <stop offset="50%" stop-color="#E5C158" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.05" />
+    </linearGradient>
+  </defs>
+
+  <!-- Deep Obsidian Background -->
+  <rect width="1440" height="600" fill="#0C0A09" />
+  <rect width="1440" height="600" fill="url(#contactGlow)" />
+
+  <!-- Flowing Golden Harmonic Waves -->
+  <path d="M -100 220 C 300 120, 600 340, 1000 180 C 1250 80, 1450 250, 1600 200" stroke="url(#goldRibbon)" stroke-width="1.8" fill="none" />
+  <path d="M -100 260 C 250 160, 650 380, 950 220 C 1200 120, 1400 290, 1600 240" stroke="url(#goldRibbon)" stroke-width="1.2" stroke-dasharray="6 6" fill="none" opacity="0.7" />
+  <path d="M -100 320 C 350 200, 700 420, 1100 260 C 1300 180, 1450 340, 1600 300" stroke="url(#goldRibbon)" stroke-width="1" fill="none" opacity="0.5" />
+
+  <!-- Communication Spheres & Star Dust -->
+  <circle cx="720" cy="180" r="3" fill="#D4AF37" opacity="0.9" />
+  <circle cx="720" cy="180" r="14" stroke="#D4AF37" stroke-width="0.8" opacity="0.4" />
+  <circle cx="340" cy="140" r="2.5" fill="#F59E0B" opacity="0.7" />
+  <circle cx="1080" cy="160" r="3" fill="#E5C158" opacity="0.8" />
+  <circle cx="1240" cy="240" r="2" fill="#D4AF37" opacity="0.6" />
+  <circle cx="200" cy="260" r="2" fill="#D4AF37" opacity="0.5" />
+</svg>

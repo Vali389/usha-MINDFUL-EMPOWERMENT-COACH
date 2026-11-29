@@ -1,0 +1,56 @@
+<svg width="1440" height="600" viewBox="0 0 1440 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="servicesCenterGlow" cx="50%" cy="25%" r="65%">
+      <stop offset="0%" stop-color="#E5C158" stop-opacity="0.20" />
+      <stop offset="45%" stop-color="#D4AF37" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#0C0A09" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="neuralLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.05" />
+      <stop offset="50%" stop-color="#D4AF37" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.05" />
+    </linearGradient>
+  </defs>
+
+  <!-- Deep Obsidian Background -->
+  <rect width="1440" height="600" fill="#0C0A09" />
+  <rect width="1440" height="600" fill="url(#servicesCenterGlow)" />
+
+  <!-- Subtle Perspective Grid -->
+  <g opacity="0.08" stroke="#D4AF37" stroke-width="0.8">
+    <line x1="0" y1="100" x2="1440" y2="100" />
+    <line x1="0" y1="200" x2="1440" y2="200" />
+    <line x1="0" y1="300" x2="1440" y2="300" />
+    <line x1="0" y1="400" x2="1440" y2="400" />
+    <line x1="0" y1="500" x2="1440" y2="500" />
+    <line x1="200" y1="0" x2="200" y2="600" />
+    <line x1="400" y1="0" x2="400" y2="600" />
+    <line x1="600" y1="0" x2="600" y2="600" />
+    <line x1="800" y1="0" x2="800" y2="600" />
+    <line x1="1000" y1="0" x2="1000" y2="600" />
+    <line x1="1200" y1="0" x2="1200" y2="600" />
+  </g>
+
+  <!-- Neural Network Constellation Paths -->
+  <g stroke="url(#neuralLineGrad)" stroke-width="1.2" opacity="0.4">
+    <path d="M 150 180 Q 320 80, 500 160 T 850 140 T 1180 200 T 1380 120" />
+    <path d="M 80 320 Q 350 250, 620 300 T 1000 240 T 1320 350" />
+    <path d="M 220 450 Q 550 360, 800 420 T 1200 380" />
+    
+    <!-- Connectors -->
+    <line x1="500" y1="160" x2="620" y2="300" />
+    <line x1="850" y1="140" x2="1000" y2="240" />
+    <line x1="320" y1="80" x2="350" y2="250" />
+    <line x1="620" y1="300" x2="800" y2="420" />
+  </g>
+
+  <!-- Glowing Neural Nodes -->
+  <circle cx="500" cy="160" r="4" fill="#D4AF37" />
+  <circle cx="500" cy="160" r="8" stroke="#D4AF37" stroke-width="0.8" opacity="0.6" />
+  <circle cx="850" cy="140" r="5" fill="#F59E0B" />
+  <circle cx="850" cy="140" r="10" stroke="#F59E0B" stroke-width="0.8" opacity="0.5" />
+  <circle cx="620" cy="300" r="4.5" fill="#E5C158" />
+  <circle cx="1000" cy="240" r="4" fill="#D4AF37" />
+  <circle cx="350" cy="250" r="3.5" fill="#D4AF37" opacity="0.8" />
+  <circle cx="800" cy="420" r="4" fill="#F59E0B" opacity="0.8" />
+</svg>

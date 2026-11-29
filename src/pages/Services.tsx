@@ -1,10 +1,13 @@
 import React, { useState } from "react";
 import {
   Sparkles, Check, ArrowRight, Palette, Brain, Heart, Globe,
-  ShieldCheck, Star, Users, Briefcase, Mic, Sun, Zap, Moon, Home, Wallet, TrendingUp
+  ShieldCheck, Star, Users, Briefcase, Mic, Sun, Zap, Moon, Home, Wallet, TrendingUp, Award
 } from "lucide-react";
 import { useRouter } from "../context/RouterContext";
 import { WhatsAppIcon } from "../components/EnrollmentForm";
+import counselingImg from "../assets/usha_counseling.jpg";
+import speakingImg from "../assets/usha_speaking.jpg";
+import bgServices from "../assets/bg-services.svg";
 
 interface PageProps {
   onOpenModal: (course?: string) => void;
@@ -167,17 +170,49 @@ export function ServicesPage({ onOpenModal }: PageProps) {
     },
   ];
 
+  const neuroSteps = [
+    {
+      icon: Brain,
+      title: "Cognitive Pattern Diagnosis",
+      desc: "Identify individual subconscious triggers, stress anchors, and sleep-disrupting patterns with Usha's expert assessment.",
+    },
+    {
+      icon: Sparkles,
+      title: "Customized Mental Conditioning",
+      desc: "Engage in daily 15-20 minute guided mental drills, binaural-enhanced breathing, and neuro-meditations.",
+    },
+    {
+      icon: Zap,
+      title: "Neuroplastic Rewiring",
+      desc: "Replace reactive anxiety loops with automatic calm responses, creating permanent pathways of emotional strength.",
+    },
+    {
+      icon: Award,
+      title: "Peak Mind Mastery & Living",
+      desc: "Experience uninterrupted sleep, laser-sharp focus, creative breakthroughs, and joyous everyday living.",
+    },
+  ];
+
   return (
     <div className="pt-28 pb-20">
-      {/* PAGE HEADER */}
-      <section className="relative mx-auto max-w-7xl px-5 py-12 text-center">
-        <Eyebrow>Comprehensive Programs</Eyebrow>
-        <h1 className="mt-5 text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
-          Programs That <span className="text-gold">Empower</span>
-        </h1>
-        <p className="mt-4 max-w-2xl mx-auto text-base sm:text-lg text-muted-foreground leading-relaxed">
-          From launching a home-based art career to conditioning your brain for deep calm and focus — explore the full spectrum of programs offered by Usha Patta.
-        </p>
+      {/* PAGE HEADER WITH THEMED BACKGROUND BANNER */}
+      <section className="relative mx-auto max-w-7xl px-5 py-16 text-center overflow-hidden">
+        {/* Themed SVG Background Graphic */}
+        <div
+          className="pointer-events-none absolute inset-0 -top-10 opacity-60 bg-center bg-cover bg-no-repeat mix-blend-screen"
+          style={{ backgroundImage: `url(${bgServices})` }}
+        />
+        <div className="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[500px] w-[500px] rounded-full bg-gold/10 blur-[140px]" />
+
+        <div className="relative">
+          <Eyebrow>Comprehensive Programs</Eyebrow>
+          <h1 className="mt-5 text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
+            Programs That <span className="text-gold">Empower</span>
+          </h1>
+          <p className="mt-4 max-w-2xl mx-auto text-base sm:text-lg text-muted-foreground leading-relaxed">
+            From launching a home-based art career to conditioning your brain for deep calm and focus — explore the full spectrum of programs offered by Usha Patta.
+          </p>
+        </div>
       </section>
 
       {/* SECTION 1: PASSION INTO PROFIT */}
@@ -344,6 +379,44 @@ export function ServicesPage({ onOpenModal }: PageProps) {
           ))}
         </div>
 
+        {/* 4-STEP CONDITIONING PROCESS (ARROWS BETWEEN CARDS, NO NUMBERS) */}
+        <div className="mb-16 rounded-3xl border border-primary/30 bg-card/40 p-6 sm:p-10">
+          <div className="text-center mb-10">
+            <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+              <Sparkles className="h-3.5 w-3.5" /> Proven 4-Step Progression
+            </span>
+            <h3 className="mt-3 text-2xl font-bold sm:text-3xl">
+              How Neuro Gym <span className="text-gold">Conditions Your Brain</span>
+            </h3>
+            <p className="mt-2 text-sm text-muted-foreground max-w-2xl mx-auto">
+              A structured, accessible pathway to break free from subconscious anxiety loops and cultivate lasting emotional stability.
+            </p>
+          </div>
+
+          <div className="grid gap-4 lg:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr] items-stretch">
+            {neuroSteps.map((s, idx) => (
+              <React.Fragment key={s.title}>
+                <div className="relative rounded-2xl border border-border bg-card/70 p-6 transition duration-300 hover:border-primary/50 hover:bg-card hover:-translate-y-1 shadow-sm flex flex-col justify-between">
+                  <div>
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gold/15 text-primary">
+                      <s.icon className="h-5 w-5" />
+                    </div>
+                    <h4 className="mt-4 text-lg font-bold leading-snug">{s.title}</h4>
+                    <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
+                  </div>
+                </div>
+                {idx < neuroSteps.length - 1 && (
+                  <div className="flex items-center justify-center py-2 lg:py-0 self-center">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full border border-primary/40 bg-card text-gold shadow-gold">
+                      <ArrowRight className="h-5 w-5 transform rotate-90 lg:rotate-0" />
+                    </div>
+                  </div>
+                )}
+              </React.Fragment>
+            ))}
+          </div>
+        </div>
+
         <div className="text-center">
           <button
             onClick={() => onOpenModal("Neuro Gym — 21-Day Mind & Sleep Challenge")}
@@ -354,7 +427,7 @@ export function ServicesPage({ onOpenModal }: PageProps) {
         </div>
       </section>
 
-      {/* SECTION 4: OTHER CORE SERVICES */}
+      {/* SECTION 4: OTHER CORE SERVICES WITH AUTHENTIC USER PHOTOS */}
       <section id="services" className="border-t border-border bg-card/30 py-20">
         <div className="mx-auto max-w-7xl px-5">
           <SectionHead
@@ -364,34 +437,137 @@ export function ServicesPage({ onOpenModal }: PageProps) {
                 Specialized <span className="text-gold">Empowerment Offerings</span>
               </>
             }
+            sub="Personalized emotional guidance, institutional youth keynotes, and entrepreneurship coaching."
           />
 
           <div className="grid gap-8 md:grid-cols-3">
-            {otherServices.map((s) => (
-              <div key={s.title} className={`${card} flex flex-col justify-between`}>
-                <div>
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold text-primary-foreground">
-                    <s.icon className="h-6 w-6" />
+            {/* Service 1: 1-on-1 Personal Wellbeing with Counseling Photo */}
+            <div className={`${card} flex flex-col justify-between overflow-hidden`}>
+              <div>
+                <div className="relative overflow-hidden rounded-xl border border-primary/30 mb-5">
+                  <img
+                    src={counselingImg}
+                    alt="1:1 Counseling & Emotional Support Session"
+                    className="aspect-[16/10] w-full object-cover transition duration-300 hover:scale-105"
+                  />
+                  <div className="absolute top-2.5 left-2.5 rounded-full bg-background/90 px-3 py-0.5 text-[11px] font-bold text-primary border border-primary/40 backdrop-blur">
+                    1:1 Session
                   </div>
-                  <h3 className="mt-5 text-xl font-bold">{s.title}</h3>
-                  <p className="mt-2 text-xs font-semibold text-primary">{s.sub}</p>
-                  <ul className="mt-6 space-y-2.5 text-sm text-muted-foreground">
-                    {s.points.map((p) => (
-                      <li key={p} className="flex items-start gap-2">
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                        <span>{p}</span>
-                      </li>
-                    ))}
-                  </ul>
                 </div>
-                <button
-                  onClick={() => onOpenModal(s.title)}
-                  className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-primary hover:text-gold"
-                >
-                  Enquire via WhatsApp <ArrowRight className="h-4 w-4" />
-                </button>
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gold text-primary-foreground">
+                  <Brain className="h-5 w-5" />
+                </div>
+                <h3 className="mt-4 text-xl font-bold">1-on-1 Personal Wellbeing &amp; Counseling</h3>
+                <p className="mt-1.5 text-xs font-semibold text-primary">Private Emotional &amp; Mind Healing</p>
+                <ul className="mt-5 space-y-2 text-sm text-muted-foreground">
+                  <li className="flex items-start gap-2">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                    <span>Overcoming stress, anxiety &amp; panic loops</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                    <span>Memory enhancement &amp; focus concentration</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                    <span>Subconscious trauma &amp; grief release</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                    <span>Personalized sleep routine reset</span>
+                  </li>
+                </ul>
               </div>
-            ))}
+              <button
+                onClick={() => onOpenModal("1-on-1 Personal Wellbeing & Meditation")}
+                className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-primary hover:text-gold"
+              >
+                Enquire via WhatsApp <ArrowRight className="h-4 w-4" />
+              </button>
+            </div>
+
+            {/* Service 2: Women Entrepreneurship */}
+            <div className={`${card} flex flex-col justify-between overflow-hidden border-primary/50 bg-secondary/60`}>
+              <div>
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold/20 text-primary mb-5">
+                  <Briefcase className="h-6 w-6" />
+                </div>
+                <h3 className="text-xl font-bold">Women Entrepreneurship &amp; Financial Independence</h3>
+                <p className="mt-1.5 text-xs font-semibold text-primary">Turning Talents into Home Income</p>
+                <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
+                  Proven step-by-step guidance designed specifically for homemakers, professionals on sabbatical, and aspiring educators to build profitable art coaching practices.
+                </p>
+                <ul className="mt-5 space-y-2 text-sm text-muted-foreground">
+                  <li className="flex items-start gap-2">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                    <span>Home-based art business launch blueprint</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                    <span>Personal branding on Instagram &amp; WhatsApp</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                    <span>Pricing, packaging &amp; marketing art services</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                    <span>Student exhibitions &amp; live show guidance</span>
+                  </li>
+                </ul>
+              </div>
+              <button
+                onClick={() => onOpenModal("Women Entrepreneurship & Financial Independence")}
+                className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-primary hover:text-gold"
+              >
+                Enquire via WhatsApp <ArrowRight className="h-4 w-4" />
+              </button>
+            </div>
+
+            {/* Service 3: Motivational Speaking & Student Workshops with Speaking Photo */}
+            <div className={`${card} flex flex-col justify-between overflow-hidden`}>
+              <div>
+                <div className="relative overflow-hidden rounded-xl border border-primary/30 mb-5">
+                  <img
+                    src={speakingImg}
+                    alt="Motivational Speaking & Student Workshop Session"
+                    className="aspect-[16/10] w-full object-cover transition duration-300 hover:scale-105"
+                  />
+                  <div className="absolute top-2.5 left-2.5 rounded-full bg-background/90 px-3 py-0.5 text-[11px] font-bold text-primary border border-primary/40 backdrop-blur">
+                    Institutional
+                  </div>
+                </div>
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gold text-primary-foreground">
+                  <Mic className="h-5 w-5" />
+                </div>
+                <h3 className="mt-4 text-xl font-bold">Motivational Speaking &amp; School Workshops</h3>
+                <p className="mt-1.5 text-xs font-semibold text-primary">Inspiring Students &amp; Institutions</p>
+                <ul className="mt-5 space-y-2 text-sm text-muted-foreground">
+                  <li className="flex items-start gap-2">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                    <span>Interactive seminars in schools &amp; colleges</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                    <span>Emotional intelligence &amp; mental resilience</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                    <span>Student confidence &amp; exam anxiety release</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                    <span>Activity-oriented youth leadership sessions</span>
+                  </li>
+                </ul>
+              </div>
+              <button
+                onClick={() => onOpenModal("Motivational Speaking & School Workshops")}
+                className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-primary hover:text-gold"
+              >
+                Enquire via WhatsApp <ArrowRight className="h-4 w-4" />
+              </button>
+            </div>
           </div>
         </div>
       </section>

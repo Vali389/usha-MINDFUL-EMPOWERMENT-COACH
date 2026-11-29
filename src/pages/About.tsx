@@ -1,9 +1,12 @@
 import React from "react";
 import {
   Sparkles, Award, Check, ArrowRight, Brain, Heart, Globe,
-  ShieldCheck, Star, Users, Briefcase, Palette
+  ShieldCheck, Star, Users, Briefcase, Palette, Mic, BookOpen
 } from "lucide-react";
 import portraitImg from "../assets/usha_portrait.jpg";
+import counselingImg from "../assets/usha_counseling.jpg";
+import speakingImg from "../assets/usha_speaking.jpg";
+import bgAbout from "../assets/bg-about.svg";
 import { useRouter } from "../context/RouterContext";
 import { WhatsAppIcon } from "../components/EnrollmentForm";
 
@@ -51,9 +54,16 @@ export function AboutPage({ onOpenModal }: PageProps) {
 
   return (
     <div className="pt-28 pb-20">
-      {/* ABOUT HERO */}
-      <section className="relative mx-auto max-w-7xl px-5 py-12">
-        <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] items-center">
+      {/* ABOUT HERO WITH BESPOKE GOLD THEME BACKGROUND */}
+      <section className="relative mx-auto max-w-7xl px-5 py-16 overflow-hidden">
+        {/* Themed SVG Background Graphic */}
+        <div
+          className="pointer-events-none absolute inset-0 -top-10 opacity-60 bg-center bg-cover bg-no-repeat mix-blend-screen"
+          style={{ backgroundImage: `url(${bgAbout})` }}
+        />
+        <div className="pointer-events-none absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[500px] w-[500px] rounded-full bg-gold/10 blur-[130px]" />
+
+        <div className="relative grid gap-12 lg:grid-cols-[1.1fr_1fr] items-center">
           <div>
             <Eyebrow>The Mind Behind The Movement</Eyebrow>
             <h1 className="mt-5 text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
@@ -98,6 +108,103 @@ export function AboutPage({ onOpenModal }: PageProps) {
             <div className="absolute -bottom-6 -left-6 rounded-2xl border border-primary/40 bg-card/90 p-4 shadow-gold backdrop-blur">
               <p className="text-2xl font-black text-gold">15+ Years</p>
               <p className="text-xs text-muted-foreground">Of Transforming Lives Globally</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* REAL IMPACT IN ACTION: 1:1 COUNSELING & STUDENT MOTIVATION (USER AUTHENTIC PHOTOS) */}
+      <section className="mx-auto max-w-7xl px-5 py-20">
+        <div className="mx-auto max-w-3xl text-center mb-14">
+          <Eyebrow>Real Impact · Real Transformation</Eyebrow>
+          <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl lg:text-5xl">
+            In Session &amp; <span className="text-gold">On Stage</span>
+          </h2>
+          <p className="mt-3 text-muted-foreground text-base sm:text-lg">
+            From deeply empathetic 1:1 emotional healing to high-energy keynotes for hundreds of students, witness Usha Patta in action.
+          </p>
+        </div>
+
+        <div className="grid gap-10 lg:grid-cols-2">
+          {/* Authentic Photo 1: 1:1 Counseling & Emotional Support */}
+          <div className="group overflow-hidden rounded-3xl border border-primary/40 bg-card/80 p-6 sm:p-8 shadow-gold transition duration-300 hover:border-primary">
+            <div className="relative overflow-hidden rounded-2xl border border-primary/30 shadow-md">
+              <img
+                src={counselingImg}
+                alt="1:1 Counseling & Emotional Support with Usha Patta"
+                className="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-105"
+              />
+              <div className="absolute top-4 left-4 rounded-full bg-background/90 px-3.5 py-1 text-xs font-bold text-primary border border-primary/40 backdrop-blur">
+                1:1 Private Mentorship
+              </div>
+            </div>
+            <div className="mt-6">
+              <h3 className="text-2xl font-bold text-foreground">
+                1:1 Counseling &amp; Emotional Support
+              </h3>
+              <p className="mt-2 text-sm text-primary font-medium">
+                Personalized Healing · Stress Management · Mental Wellness
+              </p>
+              <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
+                A safe, compassionate space designed to identify subconscious stress triggers, release emotional baggage, and restore deep inner harmony. Usha blends NLP reframing and mindful techniques to build resilient mental clarity.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-2 text-xs">
+                {["Counseling Skills", "Mental Wellness", "Stress Management", "Emotional Wellbeing"].map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full border border-primary/30 bg-primary/10 px-3 py-1 font-semibold text-primary"
+                  >
+                    ✓ {tag}
+                  </span>
+                ))}
+              </div>
+              <button
+                onClick={() => onOpenModal("1:1 Counseling & Emotional Support")}
+                className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-primary hover:text-gold transition"
+              >
+                Schedule Private Session <ArrowRight className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+
+          {/* Authentic Photo 2: Motivational Speaking & Student Workshops */}
+          <div className="group overflow-hidden rounded-3xl border border-primary/40 bg-card/80 p-6 sm:p-8 shadow-gold transition duration-300 hover:border-primary">
+            <div className="relative overflow-hidden rounded-2xl border border-primary/30 shadow-md">
+              <img
+                src={speakingImg}
+                alt="Motivation Session for Students by Usha Patta"
+                className="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-105"
+              />
+              <div className="absolute top-4 left-4 rounded-full bg-background/90 px-3.5 py-1 text-xs font-bold text-primary border border-primary/40 backdrop-blur">
+                Keynote &amp; Student Seminars
+              </div>
+            </div>
+            <div className="mt-6">
+              <h3 className="text-2xl font-bold text-foreground">
+                Motivation &amp; Leadership for Youth
+              </h3>
+              <p className="mt-2 text-sm text-primary font-medium">
+                Goal Setting · Self-Confidence · Positive Mindset
+              </p>
+              <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
+                Impact-certified keynote presentations and interactive workshops in schools, colleges, and youth summits. Usha inspires young minds to overcome academic pressure, eliminate fear of failure, and cultivate future-ready leadership.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-2 text-xs">
+                {["Goal Setting", "Self-Confidence", "Time Management", "Future Ready Skills"].map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full border border-primary/30 bg-primary/10 px-3 py-1 font-semibold text-primary"
+                  >
+                    ✓ {tag}
+                  </span>
+                ))}
+              </div>
+              <button
+                onClick={() => onOpenModal("Motivational Speaking & School Workshop")}
+                className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-primary hover:text-gold transition"
+              >
+                Book Institutional Seminar <ArrowRight className="h-4 w-4" />
+              </button>
             </div>
           </div>
         </div>
