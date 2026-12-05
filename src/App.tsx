@@ -7,6 +7,7 @@ import { WhatsAppIcon, WA_NUMBER } from "./components/EnrollmentForm";
 import { HomePage } from "./pages/Home";
 import { AboutPage } from "./pages/About";
 import { ServicesPage } from "./pages/Services";
+import { ServiceDetailPage } from "./pages/ServiceDetail";
 import { ContactPage } from "./pages/Contact";
 
 function AppContent() {
@@ -18,7 +19,16 @@ function AppContent() {
     if (cleanPath === "/about" || cleanPath.startsWith("/about")) {
       return <AboutPage onOpenModal={(c) => setModalCourse(c || "General Enrollment")} />;
     }
-    if (cleanPath === "/services" || cleanPath.startsWith("/services")) {
+    if (cleanPath.startsWith("/services/")) {
+      const slug = cleanPath.replace("/services/", "");
+      return (
+        <ServiceDetailPage
+          slug={slug}
+          onOpenModal={(c) => setModalCourse(c || "General Enrollment")}
+        />
+      );
+    }
+    if (cleanPath === "/services") {
       return <ServicesPage onOpenModal={(c) => setModalCourse(c || "General Enrollment")} />;
     }
     if (cleanPath === "/contact" || cleanPath.startsWith("/contact")) {

@@ -1,12 +1,12 @@
 import React, { useState } from "react";
 import {
   Sparkles, Award, Check, ArrowRight, Palette, Star, Brain, Heart,
-  Globe, ChevronDown, MessageCircle, Home as HomeIcon, Wallet, TrendingUp, Users, Mic, Briefcase
+  ChevronDown
 } from "lucide-react";
 import portraitImg from "../assets/usha_portrait.jpg";
 import logoImg from "../assets/usha_logo.jpg";
 import { useRouter } from "../context/RouterContext";
-import { WhatsAppIcon, WA_NUMBER } from "../components/EnrollmentForm";
+import { CORE_SERVICES } from "../data/services";
 
 interface PageProps {
   onOpenModal: (course?: string) => void;
@@ -51,101 +51,7 @@ export function HomePage({ onOpenModal }: PageProps) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [serviceTab, setServiceTab] = useState("All");
 
-  const coreServices = [
-    {
-      num: "01",
-      cat: "Wellbeing",
-      icon: Brain,
-      title: "Mind Empowerment, Meditation & Personal Wellbeing",
-      sub: "Train Your Mind. Transform Your Life.",
-      desc: "Personalized one-to-one sessions and guided meditation programs for mental wellbeing, emotional balance, and inner peace.",
-      points: [
-        "Stress, anxiety & excessive overthinking",
-        "Focus, concentration & mental clarity",
-        "Sleep routines, memory & emotional balance",
-      ],
-    },
-    {
-      num: "02",
-      cat: "Women",
-      icon: Heart,
-      title: "Women Empowerment & Emotional Wellbeing",
-      sub: "Rediscover Identity, Confidence & Inner Strength",
-      desc: "Supportive 1:1 sessions and motivational programs for homemakers, career-break women, and aspiring entrepreneurs.",
-      points: [
-        "Overcome self-doubt & emotional challenges",
-        "Build self-worth & positive thinking",
-        "Courage to pursue personal & career goals",
-      ],
-    },
-    {
-      num: "03",
-      cat: "Youth",
-      icon: Users,
-      title: "Child & Teen Development",
-      sub: "Focused, Confident & Emotionally Strong Young Minds",
-      desc: "Interactive 1:1 and group programs using storytelling, creative exercises, games, and age-appropriate mindfulness.",
-      points: [
-        "Focus, concentration & memory development",
-        "Study skills, time management & goal setting",
-        "Leadership, communication & life skills",
-      ],
-    },
-    {
-      num: "04",
-      cat: "Youth",
-      icon: Mic,
-      title: "Motivational Speaking & School Training",
-      sub: "Inspiring Young Minds to Dream, Believe & Achieve",
-      desc: "Activity-oriented seminars and interactive workshops across schools, colleges, and educational institutions.",
-      points: [
-        "Motivation, goal setting & emotional intelligence",
-        "Child safety & cyber safety awareness",
-        "Real-life examples, stories & demonstrations",
-      ],
-    },
-    {
-      num: "05",
-      cat: "Women",
-      icon: Palette,
-      title: "Art Education & Women Skill Development",
-      sub: "Turning Creativity into Skills & Skills into Income",
-      desc: "Structured fine arts courses in drawing, shading, watercolours, acrylics, mandala art, and handwriting improvement.",
-      points: [
-        "Professional fine arts & traditional art forms",
-        "Train to conduct workshops & become an art trainer",
-        "Explore home-based income opportunities",
-      ],
-    },
-    {
-      num: "06",
-      cat: "Women",
-      icon: Briefcase,
-      title: "Women Entrepreneurship & Financial Independence",
-      sub: "Turning Talents into Opportunities · BUSINESS EXPO",
-      desc: "Training aspiring women entrepreneurs to launch home-based businesses, build personal brands, and market digitally.",
-      points: [
-        "Home-based business opportunities & branding",
-        "Digital platforms & product/service marketing",
-        "Business Expo participation & showcase",
-      ],
-    },
-    {
-      num: "07",
-      cat: "Community",
-      icon: Globe,
-      title: "Workshops, Seminars & Community Programs",
-      sub: "Customized Institutional & Group Training",
-      desc: "Tailored programs for schools, colleges, women associations, self-help groups, and entrepreneur communities.",
-      points: [
-        "Mindset, meditation & emotional wellbeing",
-        "Art education & practical skill development",
-        "Entrepreneurship & community empowerment",
-      ],
-    },
-  ];
-
-  const filteredServices = coreServices.filter(
+  const filteredServices = CORE_SERVICES.filter(
     (s) => serviceTab === "All" || s.cat === serviceTab
   );
 
@@ -318,25 +224,44 @@ export function HomePage({ onOpenModal }: PageProps) {
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {filteredServices.map((s) => (
               <div
-                key={s.title}
-                className={`${card} flex flex-col justify-between animate-fadeup ${
+                key={s.slug}
+                className={`${card} flex flex-col justify-between overflow-hidden animate-fadeup ${
                   s.num === "07" && serviceTab === "All" ? "md:col-span-2 lg:col-span-3" : ""
                 }`}
               >
                 <div>
-                  <div className="flex items-center justify-between gap-4">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold text-primary-foreground shadow-gold">
-                      <s.icon className="h-6 w-6" />
-                    </div>
-                    <span className="rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-bold text-primary">
-                      Program {s.num}
+                  <button
+                    type="button"
+                    onClick={() => navigate(`/services/${s.slug}`)}
+                    className={`group relative block w-full overflow-hidden rounded-xl border border-primary/30 mb-5 text-left ${
+                      s.num === "07" && serviceTab === "All" ? "aspect-[21/9]" : "aspect-[16/10]"
+                    }`}
+                  >
+                    <img
+                      src={s.image}
+                      alt={s.title}
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
+                    <span className="absolute top-3 left-3 rounded-full bg-background/90 px-3 py-1 text-[11px] font-bold text-primary border border-primary/40 backdrop-blur">
+                      Program {s.num} · {s.cat}
                     </span>
+                  </button>
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gold text-primary-foreground shadow-gold">
+                      <s.icon className="h-5 w-5" />
+                    </div>
+                    <h3
+                      onClick={() => navigate(`/services/${s.slug}`)}
+                      className="cursor-pointer text-xl font-bold leading-snug hover:text-gold transition"
+                    >
+                      {s.title}
+                    </h3>
                   </div>
-                  <h3 className="mt-5 text-xl font-bold leading-snug">{s.title}</h3>
-                  <p className="mt-1.5 text-xs font-semibold text-primary">{s.sub}</p>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
-                  <ul className="mt-5 space-y-2 text-sm text-muted-foreground">
-                    {s.points.map((p) => (
+                  <p className="mt-2.5 text-xs font-semibold text-primary">{s.tagline}</p>
+                  <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">{s.shortDesc}</p>
+                  <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
+                    {s.points.slice(0, 3).map((p) => (
                       <li key={p} className="flex items-start gap-2">
                         <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                         <span>{p}</span>
@@ -346,16 +271,16 @@ export function HomePage({ onOpenModal }: PageProps) {
                 </div>
                 <div className="mt-7 flex items-center justify-between border-t border-border/70 pt-5">
                   <button
-                    onClick={() => onOpenModal(s.title)}
+                    onClick={() => navigate(`/services/${s.slug}`)}
                     className="inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:text-gold transition"
                   >
-                    Enquire Now <ArrowRight className="h-4 w-4" />
+                    View Full Details <ArrowRight className="h-4 w-4" />
                   </button>
                   <button
-                    onClick={() => navigate("/services")}
+                    onClick={() => onOpenModal(s.title)}
                     className="text-xs font-semibold text-muted-foreground hover:text-foreground transition"
                   >
-                    Full Details →
+                    Enquire Now →
                   </button>
                 </div>
               </div>
@@ -566,60 +491,6 @@ export function HomePage({ onOpenModal }: PageProps) {
                 <p className="mt-5 text-xs font-bold text-primary tracking-wide">— {who}</p>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* FAST-TRACK ONBOARDING CALLOUT (NO FORM ON HOMEPAGE) */}
-      <section className="border-t border-border bg-gradient-to-b from-card/40 via-card/20 to-transparent py-24">
-        <div className="mx-auto max-w-4xl px-5">
-          <div className="relative overflow-hidden rounded-3xl border border-primary/40 bg-gradient-to-br from-card via-secondary/70 to-card p-8 sm:p-12 shadow-gold text-center">
-            <div className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-gold/15 blur-3xl" />
-            <div className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-primary/10 blur-3xl" />
-
-            <div className="relative">
-              <Eyebrow>Fast-Track Onboarding</Eyebrow>
-              <h2 className="mt-5 text-3xl font-extrabold sm:text-4xl lg:text-5xl">
-                Ready to Start Your <span className="text-gold">Transformation</span>?
-              </h2>
-              <p className="mt-4 max-w-xl mx-auto text-base text-muted-foreground leading-relaxed">
-                Connect directly with Usha Patta today. Whether you are stepping into art teaching, booking a child's batch, or starting your Neuro Gym reset, your personalized plan is one message away.
-              </p>
-
-              <div className="mt-9 flex flex-wrap justify-center gap-4">
-                <button
-                  onClick={() => onOpenModal("General Inquiry — Home CTA")}
-                  className={goldBtn}
-                >
-                  Enroll Now <ArrowRight className="h-4 w-4" />
-                </button>
-                <a
-                  href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Hello Usha, I am interested in joining your programs. Please share details.")}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#25D366] px-7 py-3.5 text-sm font-bold text-white shadow-[0_4px_20px_rgba(37,211,102,0.35)] transition duration-200 hover:bg-[#20ba5a] hover:scale-[1.03]"
-                >
-                  <WhatsAppIcon className="h-5 w-5 fill-white" />
-                  <span>Chat on WhatsApp</span>
-                </a>
-              </div>
-
-              {/* 3 Quick Confidence Badges */}
-              <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4 pt-8 border-t border-border/70 text-xs text-muted-foreground">
-                <div className="flex items-center justify-center gap-2">
-                  <Check className="h-4 w-4 text-primary shrink-0" />
-                  <span>100% Direct Mentor Access</span>
-                </div>
-                <div className="flex items-center justify-center gap-2">
-                  <Check className="h-4 w-4 text-primary shrink-0" />
-                  <span>Global Timezone Batches</span>
-                </div>
-                <div className="flex items-center justify-center gap-2">
-                  <Check className="h-4 w-4 text-primary shrink-0" />
-                  <span>Personalized Curriculum</span>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </section>

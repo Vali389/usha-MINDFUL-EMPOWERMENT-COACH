@@ -142,7 +142,7 @@ export function Footer({ onOpenModal }: FooterProps) {
             <ul className="mt-5 space-y-3 text-sm">
               <li>
                 <button
-                  onClick={() => navigate("/services")}
+                  onClick={() => navigate("/services/art-education-skill-development")}
                   className="text-left text-muted-foreground transition hover:text-primary"
                 >
                   Passion Into Profit (Art Career)
@@ -150,7 +150,7 @@ export function Footer({ onOpenModal }: FooterProps) {
               </li>
               <li>
                 <button
-                  onClick={() => navigate("/services")}
+                  onClick={() => navigate("/services/art-education-skill-development")}
                   className="text-left text-muted-foreground transition hover:text-primary"
                 >
                   Online Art Classes (Ages 5+)
@@ -158,7 +158,7 @@ export function Footer({ onOpenModal }: FooterProps) {
               </li>
               <li>
                 <button
-                  onClick={() => navigate("/services")}
+                  onClick={() => navigate("/services/mind-empowerment-meditation")}
                   className="text-left text-muted-foreground transition hover:text-primary"
                 >
                   Neuro Gym (Mind &amp; Sleep)
@@ -166,15 +166,15 @@ export function Footer({ onOpenModal }: FooterProps) {
               </li>
               <li>
                 <button
-                  onClick={() => navigate("/services")}
+                  onClick={() => navigate("/services/women-empowerment-wellbeing")}
                   className="text-left text-muted-foreground transition hover:text-primary"
                 >
-                  1:1 Personal Wellbeing &amp; Meditation
+                  Women Empowerment &amp; Wellbeing
                 </button>
               </li>
               <li>
                 <button
-                  onClick={() => navigate("/services")}
+                  onClick={() => navigate("/services/women-entrepreneurship-independence")}
                   className="text-left text-muted-foreground transition hover:text-primary"
                 >
                   Women Entrepreneurship Guidance
@@ -182,10 +182,10 @@ export function Footer({ onOpenModal }: FooterProps) {
               </li>
               <li>
                 <button
-                  onClick={() => navigate("/services")}
+                  onClick={() => navigate("/services/child-teen-development")}
                   className="text-left text-muted-foreground transition hover:text-primary"
                 >
-                  Youth Focus &amp; Life Skills
+                  Child &amp; Teen Development
                 </button>
               </li>
             </ul>

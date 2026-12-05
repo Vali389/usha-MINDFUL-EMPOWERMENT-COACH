@@ -1,12 +1,10 @@
-import React, { useState } from "react";
+import React from "react";
 import {
-  Sparkles, Check, ArrowRight, Palette, Brain, Heart, Globe,
-  ShieldCheck, Star, Users, Briefcase, Mic, Sun, Zap, Moon, Home, Wallet, TrendingUp, Award
+  Sparkles, Check, ArrowRight,
+  ShieldCheck, Star, Users, Sun, Zap, Moon, Home, Wallet, TrendingUp, Award, Brain
 } from "lucide-react";
 import { useRouter } from "../context/RouterContext";
-import { WhatsAppIcon } from "../components/EnrollmentForm";
-import counselingImg from "../assets/usha_counseling.jpg";
-import speakingImg from "../assets/usha_speaking.jpg";
+import { CORE_SERVICES } from "../data/services";
 import bgServices from "../assets/bg-services.svg";
 
 interface PageProps {
@@ -49,7 +47,6 @@ function SectionHead({
 
 export function ServicesPage({ onOpenModal }: PageProps) {
   const { navigate } = useRouter();
-  const [activeTab, setActiveTab] = useState("All");
 
   const profitTiers = [
     {
@@ -131,42 +128,6 @@ export function ServicesPage({ onOpenModal }: PageProps) {
       time: "Night Induction · 20 Mins",
       title: "Delta Sleep Reset Protocol",
       desc: "Deep somatic nervous system down-regulation for deep, uninterrupted sleep.",
-    },
-  ];
-
-  const otherServices = [
-    {
-      icon: Brain,
-      title: "1-on-1 Personal Wellbeing & Meditation",
-      sub: "Private, customized sessions tailored to your individual emotional and mental needs.",
-      points: [
-        "Overcoming stress, anxiety & panic loops",
-        "Memory enhancement & focus concentration",
-        "Subconscious trauma & grief release",
-        "Personalized sleep routine reset",
-      ],
-    },
-    {
-      icon: Briefcase,
-      title: "Women Entrepreneurship & Financial Independence",
-      sub: "Turning talents into opportunities and skills into home-based income.",
-      points: [
-        "Home-based art business launch blueprint",
-        "Personal branding on Instagram & WhatsApp",
-        "Pricing, packaging & marketing art services",
-        "Exhibition and student exhibition guidance",
-      ],
-    },
-    {
-      icon: Mic,
-      title: "Motivational Speaking & School Workshops",
-      sub: "Inspiring youth and institutions to dream, believe, and achieve.",
-      points: [
-        "Interactive seminars in schools & colleges",
-        "Emotional intelligence & mental resilience",
-        "Child safety & cyber safety awareness",
-        "Activity-oriented leadership workshops",
-      ],
     },
   ];
 
@@ -441,270 +402,100 @@ export function ServicesPage({ onOpenModal }: PageProps) {
           />
 
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {/* 1. MIND EMPOWERMENT, MEDITATION & PERSONAL WELLBEING */}
-            <div className={`${card} flex flex-col justify-between overflow-hidden`}>
-              <div>
-                <div className="relative overflow-hidden rounded-xl border border-primary/30 mb-5">
-                  <img
-                    src={counselingImg}
-                    alt="Mind Empowerment & Meditation Session"
-                    className="aspect-[16/10] w-full object-cover transition duration-300 hover:scale-105"
-                  />
-                  <div className="absolute top-2.5 left-2.5 rounded-full bg-background/90 px-3 py-0.5 text-[11px] font-bold text-primary border border-primary/40 backdrop-blur">
-                    Program 01 · 1:1 Session
+            {CORE_SERVICES.map((s) => {
+              const Icon = s.icon;
+              const isFullWidth = s.num === "07";
+              return (
+                <div
+                  key={s.slug}
+                  className={`${card} flex flex-col justify-between overflow-hidden ${
+                    isFullWidth ? "md:col-span-2 lg:col-span-3 border-primary/40 bg-card/80" : ""
+                  }`}
+                >
+                  <div className={isFullWidth ? "grid gap-8 lg:grid-cols-[1fr_1.4fr] items-center" : ""}>
+                    <div>
+                      <button
+                        type="button"
+                        onClick={() => navigate(`/services/${s.slug}`)}
+                        className={`group relative block w-full overflow-hidden rounded-xl border border-primary/30 text-left ${
+                          isFullWidth ? "aspect-[16/10]" : "aspect-[16/10] mb-5"
+                        }`}
+                      >
+                        <img
+                          src={s.image}
+                          alt={s.title}
+                          className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
+                        <div className="absolute top-2.5 left-2.5 rounded-full bg-background/90 px-3 py-0.5 text-[11px] font-bold text-primary border border-primary/40 backdrop-blur">
+                          Program {s.num} · {s.cat}
+                        </div>
+                      </button>
+                    </div>
+
+                    <div>
+                      <div className="flex items-center gap-3">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gold text-primary-foreground">
+                          <Icon className="h-5 w-5" />
+                        </div>
+                        <h3
+                          onClick={() => navigate(`/services/${s.slug}`)}
+                          className="cursor-pointer text-xl font-bold hover:text-gold transition"
+                        >
+                          {Number(s.num)}. {s.title}
+                        </h3>
+                      </div>
+                      <p className="mt-2 text-xs font-semibold text-primary">{s.tagline}</p>
+                      <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
+                        {s.shortDesc}
+                      </p>
+                      <ul className="mt-5 space-y-2 text-sm text-muted-foreground">
+                        {s.points.slice(0, 5).map((item) => (
+                          <li key={item} className="flex items-start gap-2">
+                            <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      {isFullWidth && (
+                        <div className="mt-7 flex flex-wrap items-center gap-4">
+                          <button
+                            onClick={() => navigate(`/services/${s.slug}`)}
+                            className={goldBtn}
+                          >
+                            View Full Program Details <ArrowRight className="h-4 w-4" />
+                          </button>
+                          <button
+                            onClick={() => onOpenModal(s.title)}
+                            className={ghostBtn}
+                          >
+                            Request Community Program
+                          </button>
+                        </div>
+                      )}
+                    </div>
                   </div>
-                </div>
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gold text-primary-foreground">
-                  <Brain className="h-5 w-5" />
-                </div>
-                <h3 className="mt-4 text-xl font-bold">1. Mind Empowerment, Meditation &amp; Personal Wellbeing</h3>
-                <p className="mt-1.5 text-xs font-semibold text-primary">Train Your Mind. Transform Your Life.</p>
-                <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-                  Personalized one-to-one sessions and guided meditation programs for individuals seeking emotional balance, stress relief, and inner peace.
-                </p>
-                <ul className="mt-5 space-y-2 text-sm text-muted-foreground">
-                  {[
-                    "Stress, anxiety and excessive overthinking",
-                    "Lack of focus, concentration and mental clarity",
-                    "Self-doubt, negative thought patterns and low confidence",
-                    "Forgetfulness and memory difficulties",
-                    "Sleep difficulties and unhealthy sleep routines",
-                    "Emotional imbalance and mental fatigue",
-                  ].map((item) => (
-                    <li key={item} className="flex items-start gap-2">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <button
-                onClick={() => onOpenModal("Mind Empowerment, Meditation & Personal Wellbeing")}
-                className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-primary hover:text-gold"
-              >
-                Enquire via WhatsApp <ArrowRight className="h-4 w-4" />
-              </button>
-            </div>
 
-            {/* 2. WOMEN EMPOWERMENT & EMOTIONAL WELLBEING */}
-            <div className={`${card} flex flex-col justify-between overflow-hidden border-primary/40 bg-card/90`}>
-              <div>
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold/20 text-primary mb-5">
-                  <Heart className="h-6 w-6" />
+                  {!isFullWidth && (
+                    <div className="mt-8 flex items-center justify-between border-t border-border/70 pt-5">
+                      <button
+                        onClick={() => navigate(`/services/${s.slug}`)}
+                        className="inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:text-gold transition"
+                      >
+                        View Full Details <ArrowRight className="h-4 w-4" />
+                      </button>
+                      <button
+                        onClick={() => onOpenModal(s.title)}
+                        className="text-xs font-semibold text-muted-foreground hover:text-foreground transition"
+                      >
+                        Enquire via WhatsApp →
+                      </button>
+                    </div>
+                  )}
                 </div>
-                <span className="text-xs font-bold uppercase tracking-wider text-primary">Program 02</span>
-                <h3 className="mt-2 text-xl font-bold">2. Women Empowerment &amp; Emotional Wellbeing</h3>
-                <p className="mt-1.5 text-xs font-semibold text-primary">Helping Women Rediscover Identity, Confidence &amp; Strength</p>
-                <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-                  Empowering homemakers, women on career breaks, and aspiring leaders to work through self-doubt, emotional challenges, and difficult life transitions.
-                </p>
-                <ul className="mt-5 space-y-2 text-sm text-muted-foreground">
-                  {[
-                    "Rediscover self-worth, identity and confidence",
-                    "Overcome emotional fatigue and career-break anxiety",
-                    "Cultivate resilience and positive thinking",
-                    "Courage to pursue personal & professional goals",
-                    "Encouragement to seek professional mental health care",
-                  ].map((item) => (
-                    <li key={item} className="flex items-start gap-2">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <button
-                onClick={() => onOpenModal("Women Empowerment & Emotional Wellbeing")}
-                className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-primary hover:text-gold"
-              >
-                Enquire via WhatsApp <ArrowRight className="h-4 w-4" />
-              </button>
-            </div>
-
-            {/* 3. CHILD & TEEN DEVELOPMENT */}
-            <div className={`${card} flex flex-col justify-between overflow-hidden`}>
-              <div>
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold text-primary-foreground mb-5">
-                  <Users className="h-6 w-6" />
-                </div>
-                <span className="text-xs font-bold uppercase tracking-wider text-primary">Program 03</span>
-                <h3 className="mt-2 text-xl font-bold">3. Child &amp; Teen Development</h3>
-                <p className="mt-1.5 text-xs font-semibold text-primary">Building Focused, Confident &amp; Emotionally Strong Young Minds</p>
-                <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-                  One-to-one developmental sessions and group programs using storytelling, games, creative exercises, and practical mindfulness.
-                </p>
-                <ul className="mt-5 space-y-2 text-sm text-muted-foreground">
-                  {[
-                    "Focus, concentration and memory development",
-                    "Study skills and time management",
-                    "Goal setting and academic motivation",
-                    "Emotional intelligence and stress management",
-                    "Creative thinking, communication & life skills",
-                    "Mindfulness and age-appropriate meditation",
-                  ].map((item) => (
-                    <li key={item} className="flex items-start gap-2">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <button
-                onClick={() => onOpenModal("Child & Teen Development")}
-                className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-primary hover:text-gold"
-              >
-                Enquire via WhatsApp <ArrowRight className="h-4 w-4" />
-              </button>
-            </div>
-
-            {/* 4. MOTIVATIONAL SPEAKING & SCHOOL TRAINING */}
-            <div className={`${card} flex flex-col justify-between overflow-hidden`}>
-              <div>
-                <div className="relative overflow-hidden rounded-xl border border-primary/30 mb-5">
-                  <img
-                    src={speakingImg}
-                    alt="Motivational Speaking & Student Workshop Session"
-                    className="aspect-[16/10] w-full object-cover transition duration-300 hover:scale-105"
-                  />
-                  <div className="absolute top-2.5 left-2.5 rounded-full bg-background/90 px-3 py-0.5 text-[11px] font-bold text-primary border border-primary/40 backdrop-blur">
-                    Program 04 · Keynotes &amp; Schools
-                  </div>
-                </div>
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gold text-primary-foreground">
-                  <Mic className="h-5 w-5" />
-                </div>
-                <h3 className="mt-4 text-xl font-bold">4. Motivational Speaking &amp; School Training</h3>
-                <p className="mt-1.5 text-xs font-semibold text-primary">Inspiring Young Minds to Dream, Believe and Achieve</p>
-                <ul className="mt-5 space-y-2 text-sm text-muted-foreground">
-                  {[
-                    "Interactive seminars in schools, colleges & institutions",
-                    "Goal setting, self-confidence and leadership",
-                    "Creative thinking and stress management",
-                    "Child safety and cyber safety awareness",
-                    "Activity-oriented demonstrations with real-life stories",
-                  ].map((item) => (
-                    <li key={item} className="flex items-start gap-2">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <button
-                onClick={() => onOpenModal("Motivational Speaking & School Training")}
-                className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-primary hover:text-gold"
-              >
-                Enquire via WhatsApp <ArrowRight className="h-4 w-4" />
-              </button>
-            </div>
-
-            {/* 5. ART EDUCATION & WOMEN SKILL DEVELOPMENT */}
-            <div className={`${card} flex flex-col justify-between overflow-hidden border-primary/40 bg-secondary/70`}>
-              <div>
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold/20 text-primary mb-5">
-                  <Palette className="h-6 w-6" />
-                </div>
-                <span className="text-xs font-bold uppercase tracking-wider text-primary">Program 05</span>
-                <h3 className="mt-2 text-xl font-bold">5. Art Education &amp; Women Skill Development</h3>
-                <p className="mt-1.5 text-xs font-semibold text-primary">Turning Creativity into Skills and Skills into Income</p>
-                <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-                  Structured fine arts and creative courses for women and children. Beyond personal expression, these programs train women to become certified trainers and explore income sources.
-                </p>
-                <ul className="mt-5 space-y-2 text-sm text-muted-foreground">
-                  {[
-                    "Drawing, pencil shading & realistic sketching",
-                    "Watercolour, acrylic painting & poster colours",
-                    "Indian traditional art forms & mandala art",
-                    "Creative arts, crafts & handwriting improvement",
-                    "Training women to conduct workshops & teach from home",
-                  ].map((item) => (
-                    <li key={item} className="flex items-start gap-2">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <button
-                onClick={() => onOpenModal("Art Education & Women Skill Development")}
-                className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-primary hover:text-gold"
-              >
-                Enquire via WhatsApp <ArrowRight className="h-4 w-4" />
-              </button>
-            </div>
-
-            {/* 6. WOMEN ENTREPRENEURSHIP & FINANCIAL INDEPENDENCE */}
-            <div className={`${card} flex flex-col justify-between overflow-hidden border-primary/60 bg-secondary/90 shadow-gold`}>
-              <div>
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold text-primary-foreground mb-5">
-                  <Briefcase className="h-6 w-6" />
-                </div>
-                <span className="text-xs font-bold uppercase tracking-wider text-primary">Program 06</span>
-                <h3 className="mt-2 text-xl font-bold">6. Women Entrepreneurship &amp; Financial Independence</h3>
-                <p className="mt-1.5 text-xs font-semibold text-primary">Transforming Talents into Opportunities · BUSINESS EXPO</p>
-                <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-                  Motivating and training women to identify hidden talents, launch home-based businesses, and gain real-world market exposure through Business Expos.
-                </p>
-                <ul className="mt-5 space-y-2 text-sm text-muted-foreground">
-                  {[
-                    "Identifying business opportunities from personal skills",
-                    "Starting and managing home-based businesses",
-                    "Personal branding and social media digital platforms",
-                    "Marketing products, pricing and packaging services",
-                    "Participation in Business Expos & trade exhibitions",
-                  ].map((item) => (
-                    <li key={item} className="flex items-start gap-2">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <button
-                onClick={() => onOpenModal("Women Entrepreneurship & Financial Independence")}
-                className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-primary hover:text-gold"
-              >
-                Enquire via WhatsApp <ArrowRight className="h-4 w-4" />
-              </button>
-            </div>
-
-            {/* 7. WORKSHOPS, SEMINARS & COMMUNITY PROGRAMS */}
-            <div className={`${card} flex flex-col justify-between overflow-hidden md:col-span-2 lg:col-span-3 border-primary/40 bg-card/80`}>
-              <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr] items-center">
-                <div>
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold/20 text-primary mb-5">
-                    <Globe className="h-6 w-6" />
-                  </div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-primary">Program 07</span>
-                  <h3 className="mt-2 text-2xl font-bold">7. Workshops, Seminars &amp; Community Programs</h3>
-                  <p className="mt-1.5 text-sm font-semibold text-primary">Customized Programs for Institutions, Communities &amp; Associations</p>
-                  <p className="mt-3 text-sm text-muted-foreground leading-relaxed max-w-2xl">
-                    Tailored collaborative training sessions for schools, colleges, women associations, self-help groups, entrepreneur communities, and corporate bodies. Bringing together mindset development, meditation, mindfulness, art therapy, skill development, and entrepreneurship training.
-                  </p>
-                  <div className="mt-6 flex flex-wrap gap-2 text-xs">
-                    {[
-                      "Schools & Colleges",
-                      "Women Associations",
-                      "Self-Help Groups (SHGs)",
-                      "Women Entrepreneur Communities",
-                      "Corporate Wellness Workshops",
-                    ].map((tag) => (
-                      <span key={tag} className="rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1.5 font-semibold text-primary">
-                        ✓ {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-                <div className="text-center lg:text-right">
-                  <button
-                    onClick={() => onOpenModal("Workshops, Seminars & Community Programs")}
-                    className={goldBtn}
-                  >
-                    Request Community Program <ArrowRight className="h-4 w-4" />
-                  </button>
-                </div>
-              </div>
-            </div>
+              );
+            })}
           </div>
         </div>
       </section>
