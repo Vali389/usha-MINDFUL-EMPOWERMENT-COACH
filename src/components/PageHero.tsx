@@ -21,7 +21,7 @@ export function PageHero({
   breadcrumb,
 }: PageHeroProps) {
   return (
-    <section className="relative flex min-h-[60vh] items-center overflow-hidden border-b border-border/60 pt-24 pb-12">
+    <section className="relative flex min-h-[40vh] sm:min-h-[44vh] items-center overflow-hidden border-b border-border/60 pt-22 pb-6">
       {/* Full-bleed background image with slow slide-zoom motion */}
       <img
         src={image}
@@ -33,8 +33,8 @@ export function PageHero({
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-background via-background/85 to-transparent" />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/40" />
 
-      <div className="relative mx-auto w-full max-w-7xl px-5 py-14 sm:py-16">
-        {breadcrumb && <div className="mb-8">{breadcrumb}</div>}
+      <div className="relative mx-auto w-full max-w-7xl px-5 py-8 sm:py-10">
+        {breadcrumb && <div className="mb-5">{breadcrumb}</div>}
 
         <div className="max-w-2xl text-left">
           <div className="animate-fadedown">
@@ -45,7 +45,7 @@ export function PageHero({
           </div>
 
           <h1
-            className="animate-fadeup mt-6 font-display text-4xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-5xl lg:text-6xl"
+            className="animate-fadeup mt-4 font-display text-3xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-4xl lg:text-5xl"
             style={{ animationDelay: "120ms" }}
           >
             {title}{" "}
@@ -53,7 +53,7 @@ export function PageHero({
           </h1>
 
           <p
-            className="animate-fadeup mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg"
+            className="animate-fadeup mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base"
             style={{ animationDelay: "240ms" }}
           >
             {subtitle}
@@ -61,7 +61,7 @@ export function PageHero({
 
           {actions && (
             <div
-              className="animate-fadeup mt-9 flex flex-wrap items-center gap-4"
+              className="animate-fadeup mt-6 flex flex-wrap items-center gap-3.5"
               style={{ animationDelay: "360ms" }}
             >
               {actions}
