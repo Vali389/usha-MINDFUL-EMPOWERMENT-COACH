@@ -21,25 +21,17 @@ export function PageHero({
   breadcrumb,
 }: PageHeroProps) {
   return (
-    <section className="relative mt-20 flex h-[460px] sm:h-[500px] lg:h-[540px] w-full items-center overflow-hidden border-b border-border/60 bg-background">
-      {/* Entire image height fits cleanly inside the 460–540px hero without vertical cropping or blur */}
-      <div
-        className="pointer-events-none absolute inset-y-0 right-0 flex h-full w-full justify-end"
-        style={{
-          maskImage: "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.65) 18%, black 38%, black 100%)",
-          WebkitMaskImage: "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.65) 18%, black 38%, black 100%)",
-        }}
-      >
-        <img
-          src={image}
-          alt=""
-          aria-hidden="true"
-          className="h-full w-auto max-w-none object-contain object-right opacity-95 sm:opacity-100"
-        />
-      </div>
+    <section className="relative mt-20 flex h-[460px] sm:h-[520px] lg:h-[580px] xl:h-[620px] w-full items-center overflow-hidden border-b border-border/60 bg-background">
+      {/* Entire hero background filled edge-to-edge at native crispness */}
+      <img
+        src={image}
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[center_35%]"
+      />
 
-      {/* Subtle left-side scrim for crisp text legibility on mobile & tablet */}
-      <div className="pointer-events-none absolute inset-y-0 left-0 w-full bg-gradient-to-r from-background via-background/75 to-transparent lg:w-1/2 lg:from-background/85 lg:via-background/30 lg:to-transparent" />
+      {/* Left-side contrast scrim only where text sits; keeps right artwork & golden waves crisp */}
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-full bg-gradient-to-r from-background/85 via-background/40 to-transparent lg:w-1/2 lg:from-background/55 lg:via-background/15 lg:to-transparent" />
 
       <div className="relative mx-auto w-full max-w-7xl px-5 py-8">
         {breadcrumb && <div className="mb-4">{breadcrumb}</div>}
