@@ -27,7 +27,7 @@ export function PageHero({
         src={image}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[center_35%]"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right sm:object-[center_45%]"
       />
 
       {/* Left-side contrast scrim only where text sits; keeps right artwork & golden waves crisp */}
