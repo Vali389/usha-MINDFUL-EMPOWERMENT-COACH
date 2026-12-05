@@ -16,7 +16,10 @@ export function RouterProvider({ children }: { children: ReactNode }) {
   const getPath = () => {
     if (typeof window === "undefined") return "/";
     if (window.location.hash.startsWith("#/")) {
-      return window.location.hash.slice(1).split("?")[0] || "/";
+      return window.location.hash.slice(1).split(/[?#]/)[0] || "/";
+    }
+    if (window.location.protocol === "file:") {
+      return "/";
     }
     return window.location.pathname || "/";
   };
@@ -46,13 +49,20 @@ export function RouterProvider({ children }: { children: ReactNode }) {
       return;
     }
 
-    if (window.location.hash.startsWith("#/")) {
-      window.location.hash = `#${path}`;
+    const normalized = path.startsWith("/") ? path : `/${path}`;
+
+    if (window.location.protocol === "file:" || window.location.hash.startsWith("#/")) {
+      window.location.hash = `#${normalized}`;
+      setCurrentPath(normalized);
     } else {
-      window.history.pushState({}, "", path);
-      setCurrentPath(path);
+      try {
+        window.history.pushState({}, "", normalized);
+      } catch {
+        window.location.hash = `#${normalized}`;
+      }
+      setCurrentPath(normalized);
     }
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo(0, 0);
   };
 
   return (

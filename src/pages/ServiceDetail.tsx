@@ -32,12 +32,12 @@ const card =
 export function ServiceDetailPage({ slug, onOpenModal }: ServiceDetailProps) {
   const { navigate } = useRouter();
   const currentIndex = CORE_SERVICES.findIndex((s) => s.slug === slug);
-  const service: CoreService =
-    currentIndex >= 0 ? CORE_SERVICES[currentIndex] : CORE_SERVICES[0];
+  const safeIndex = currentIndex >= 0 ? currentIndex : 0;
+  const service: CoreService = CORE_SERVICES[safeIndex]!;
 
   const prevService =
-    CORE_SERVICES[(currentIndex - 1 + CORE_SERVICES.length) % CORE_SERVICES.length];
-  const nextService = CORE_SERVICES[(currentIndex + 1) % CORE_SERVICES.length];
+    CORE_SERVICES[(safeIndex - 1 + CORE_SERVICES.length) % CORE_SERVICES.length]!;
+  const nextService = CORE_SERVICES[(safeIndex + 1) % CORE_SERVICES.length]!;
 
   const waHref = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(
     `Hello Usha, I would like detailed information and enrollment options for: ${service.title}.`

@@ -73,13 +73,18 @@ export function Navbar({ onOpenModal }: NavbarProps) {
           <nav className="hidden items-center gap-8 md:flex">
             {NAV_LINKS.map((link) => {
               const isActive =
-                currentPath === link.path ||
-                (link.path !== "/" && currentPath.startsWith(link.path));
+                link.path === "/"
+                  ? currentPath === "/"
+                  : currentPath === link.path || currentPath.startsWith(`${link.path}/`);
               return (
-                <button
+                <a
                   key={link.path}
-                  onClick={() => handleLinkClick(link.path)}
-                  className={`relative text-sm font-medium transition duration-200 ${
+                  href={link.path}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleLinkClick(link.path);
+                  }}
+                  className={`relative cursor-pointer text-sm font-medium transition duration-200 ${
                     isActive
                       ? "text-gold font-semibold"
                       : "text-muted-foreground hover:text-foreground"
@@ -89,7 +94,7 @@ export function Navbar({ onOpenModal }: NavbarProps) {
                   {isActive && (
                     <span className="absolute -bottom-1 left-0 h-0.5 w-full rounded-full bg-gold" />
                   )}
-                </button>
+                </a>
               );
             })}
           </nav>
@@ -148,18 +153,23 @@ export function Navbar({ onOpenModal }: NavbarProps) {
           <nav className="flex flex-1 flex-col justify-center items-center gap-8 p-6 text-center">
             {NAV_LINKS.map((link) => {
               const isActive =
-                currentPath === link.path ||
-                (link.path !== "/" && currentPath.startsWith(link.path));
+                link.path === "/"
+                  ? currentPath === "/"
+                  : currentPath === link.path || currentPath.startsWith(`${link.path}/`);
               return (
-                <button
+                <a
                   key={link.path}
-                  onClick={() => handleLinkClick(link.path)}
-                  className={`text-2xl font-bold transition ${
+                  href={link.path}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleLinkClick(link.path);
+                  }}
+                  className={`cursor-pointer text-2xl font-bold transition ${
                     isActive ? "text-gold" : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   {link.label}
-                </button>
+                </a>
               );
             })}
             <button

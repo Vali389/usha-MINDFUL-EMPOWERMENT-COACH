@@ -15,23 +15,26 @@ function AppContent() {
   const [modalCourse, setModalCourse] = useState<string | null>(null);
 
   const renderPage = () => {
-    const cleanPath = currentPath.toLowerCase().replace(/\/$/, "");
-    if (cleanPath === "/about" || cleanPath.startsWith("/about")) {
+    const cleanPath = (currentPath.split(/[?#]/)[0] || "/").toLowerCase().replace(/\/+$/, "") || "/";
+    if (cleanPath === "/about" || cleanPath.startsWith("/about/")) {
       return <AboutPage onOpenModal={(c) => setModalCourse(c || "General Enrollment")} />;
     }
     if (cleanPath.startsWith("/services/")) {
-      const slug = cleanPath.replace("/services/", "");
-      return (
-        <ServiceDetailPage
-          slug={slug}
-          onOpenModal={(c) => setModalCourse(c || "General Enrollment")}
-        />
-      );
+      const slug = cleanPath.slice("/services/".length);
+      if (slug) {
+        return (
+          <ServiceDetailPage
+            slug={slug}
+            onOpenModal={(c) => setModalCourse(c || "General Enrollment")}
+          />
+        );
+      }
+      return <ServicesPage onOpenModal={(c) => setModalCourse(c || "General Enrollment")} />;
     }
     if (cleanPath === "/services") {
       return <ServicesPage onOpenModal={(c) => setModalCourse(c || "General Enrollment")} />;
     }
-    if (cleanPath === "/contact" || cleanPath.startsWith("/contact")) {
+    if (cleanPath === "/contact" || cleanPath.startsWith("/contact/")) {
       return <ContactPage />;
     }
     return <HomePage onOpenModal={(c) => setModalCourse(c || "General Enrollment")} />;
