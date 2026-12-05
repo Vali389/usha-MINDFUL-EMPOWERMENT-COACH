@@ -6,7 +6,7 @@ import {
 import { useRouter } from "../context/RouterContext";
 import { CORE_SERVICES } from "../data/services";
 import { PageHero } from "../components/PageHero";
-import heroServicesImg from "../assets/hero_services.jpg";
+import heroServicesImg from "../assets/services-bg.png";
 
 interface PageProps {
   onOpenModal: (course?: string) => void;

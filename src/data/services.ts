@@ -16,12 +16,21 @@ import serviceArtImg from "../assets/service_art.jpg";
 import serviceEntrepreneurImg from "../assets/service_entrepreneur.jpg";
 import serviceCommunityImg from "../assets/service_community.jpg";
 
+import mindBgImg from "../assets/Mind Empowerment, Meditation & Personal Wellbeing-bg.png";
+import womenBgImg from "../assets/Women Empowerment & Emotional Wellbeing-bg.png";
+import youthBgImg from "../assets/Child & Teen Development-bg.png";
+import speakingBgImg from "../assets/Motivational Speaking & School Training-bg.png";
+import artBgImg from "../assets/Art Education & Women Skill Development-bg.png";
+import entrepreneurBgImg from "../assets/Women Entrepreneurship & Financial Independence-bg.png";
+import communityBgImg from "../assets/Workshops, Seminars & Community Programs-bg.png";
+
 export interface CoreService {
   slug: string;
   num: string;
   cat: "Wellbeing" | "Women" | "Youth" | "Community";
   icon: LucideIcon;
   image: string;
+  heroImage: string;
   title: string;
   tagline: string;
   shortDesc: string;
@@ -46,6 +55,7 @@ export const CORE_SERVICES: CoreService[] = [
     cat: "Wellbeing",
     icon: Brain,
     image: serviceMindImg,
+    heroImage: mindBgImg,
     title: "Mind Empowerment, Meditation & Personal Wellbeing",
     tagline: "Train Your Mind. Transform Your Life.",
     shortDesc:
@@ -91,6 +101,7 @@ export const CORE_SERVICES: CoreService[] = [
     cat: "Women",
     icon: Heart,
     image: serviceWomenImg,
+    heroImage: womenBgImg,
     title: "Women Empowerment & Emotional Wellbeing",
     tagline: "Helping Women Rediscover Their Identity, Confidence and Inner Strength.",
     shortDesc:
@@ -133,6 +144,7 @@ export const CORE_SERVICES: CoreService[] = [
     cat: "Youth",
     icon: Users,
     image: serviceYouthImg,
+    heroImage: youthBgImg,
     title: "Child & Teen Development",
     tagline: "Building Focused, Confident and Emotionally Strong Young Minds.",
     shortDesc:
@@ -177,6 +189,7 @@ export const CORE_SERVICES: CoreService[] = [
     cat: "Youth",
     icon: Mic,
     image: serviceSpeakingImg,
+    heroImage: speakingBgImg,
     title: "Motivational Speaking & School Training",
     tagline: "Inspiring Young Minds to Dream, Believe and Achieve.",
     shortDesc:
@@ -220,6 +233,7 @@ export const CORE_SERVICES: CoreService[] = [
     cat: "Women",
     icon: Palette,
     image: serviceArtImg,
+    heroImage: artBgImg,
     title: "Art Education & Women Skill Development",
     tagline: "Turning Creativity into Skills and Skills into Income.",
     shortDesc:
@@ -263,6 +277,7 @@ export const CORE_SERVICES: CoreService[] = [
     cat: "Women",
     icon: Briefcase,
     image: serviceEntrepreneurImg,
+    heroImage: entrepreneurBgImg,
     title: "Women Entrepreneurship & Financial Independence",
     tagline: "Transforming Talents into Opportunities and Skills into Income.",
     shortDesc:
@@ -306,6 +321,7 @@ export const CORE_SERVICES: CoreService[] = [
     cat: "Community",
     icon: Globe,
     image: serviceCommunityImg,
+    heroImage: communityBgImg,
     title: "Workshops, Seminars & Community Programs",
     tagline: "Customized Empowerment Programs for Institutions & Communities.",
     shortDesc:

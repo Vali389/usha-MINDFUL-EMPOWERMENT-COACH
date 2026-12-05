@@ -6,7 +6,7 @@ import {
 import portraitImg from "../assets/usha_portrait.jpg";
 import counselingImg from "../assets/usha_counseling.jpg";
 import speakingImg from "../assets/usha_speaking.jpg";
-import heroAboutImg from "../assets/hero_about.jpg";
+import heroAboutImg from "../assets/about-bg.png";
 import { useRouter } from "../context/RouterContext";
 import { WhatsAppIcon } from "../components/EnrollmentForm";
 import { PageHero } from "../components/PageHero";

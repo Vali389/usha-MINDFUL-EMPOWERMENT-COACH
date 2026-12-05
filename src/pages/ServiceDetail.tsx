@@ -45,9 +45,9 @@ export function ServiceDetailPage({ slug, onOpenModal }: ServiceDetailProps) {
 
   return (
     <div className="pb-24">
-      {/* FULL-BLEED CINEMATIC HERO BANNER USING THIS SERVICE'S GENERATED IMAGE */}
+      {/* FULL-BLEED CINEMATIC HERO BANNER USING THIS SERVICE'S CUSTOM BG IMAGE */}
       <PageHero
-        image={service.image}
+        image={service.heroImage}
         label={`Program ${service.num} · ${service.cat}`}
         title={service.title}
         subtitle={`${service.tagline} — ${service.shortDesc}`}

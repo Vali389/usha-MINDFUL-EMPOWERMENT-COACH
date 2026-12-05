@@ -4,7 +4,7 @@ import {
 } from "lucide-react";
 import { EnrollmentForm, WhatsAppIcon, WA_NUMBER } from "../components/EnrollmentForm";
 import { PageHero } from "../components/PageHero";
-import heroContactImg from "../assets/hero_contact.jpg";
+import heroContactImg from "../assets/contact-bg.png";
 import { useRouter } from "../context/RouterContext";
 
 function Eyebrow({ children }: { children: React.ReactNode }) {

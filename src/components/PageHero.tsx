@@ -21,17 +21,17 @@ export function PageHero({
   breadcrumb,
 }: PageHeroProps) {
   return (
-    <section className="relative flex min-h-[40vh] sm:min-h-[44vh] items-center overflow-hidden border-b border-border/60 pt-22 pb-6">
+    <section className="relative flex min-h-[42vh] sm:min-h-[48vh] items-center overflow-hidden border-b border-border/60 pt-22 pb-6">
       {/* Full-bleed background image with slow slide-zoom motion */}
       <img
         src={image}
         alt=""
         aria-hidden="true"
-        className="animate-slide-zoom pointer-events-none absolute inset-0 h-full w-full object-cover object-right brightness-95"
+        className="animate-slide-zoom pointer-events-none absolute inset-0 h-full w-full object-cover object-center sm:object-right brightness-100"
       />
       {/* Directional dark gradient overlays matching editorial hero readability */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-background via-background/85 to-transparent" />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/40" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-background/90 via-background/60 to-transparent" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/95 via-transparent to-background/30" />
 
       <div className="relative mx-auto w-full max-w-7xl px-5 py-8 sm:py-10">
         {breadcrumb && <div className="mb-5">{breadcrumb}</div>}
