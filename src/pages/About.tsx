@@ -70,13 +70,33 @@ export function AboutPage({ onOpenModal }: PageProps) {
               Meet <span className="text-gold">Usha Patta</span>
             </h1>
             <p className="mt-3 text-lg font-medium text-primary">
-              Mindful Empowerment Art Coach · Motivational Speaker · NLP Practitioner · Meditation Trainer
+              Mindful Empowerment Coach &amp; Art Mentor
             </p>
+            <div className="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
+              {[
+                "Motivational Speaker",
+                "NLP Practitioner",
+                "Art Therapist",
+                "Meditation Trainer",
+                "Impact-Certified Trainer",
+                "Women Empowerment & Skill Development Trainer",
+              ].map((title) => (
+                <span
+                  key={title}
+                  className="rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1 text-primary"
+                >
+                  {title}
+                </span>
+              ))}
+            </div>
             <p className="mt-6 text-base leading-relaxed text-muted-foreground sm:text-lg">
-              For more than 15 years, Usha Patta has dedicated her life to a singular purpose: empowering women to become financially self-reliant, guiding children to find their creative voice, and conditioning busy minds for unshakable peace.
+              <strong className="text-foreground">Empowering Minds. Transforming Lives. Creating Independent Futures.</strong>
             </p>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-              Her unique methodology sits at the powerful intersection of creative art therapy and neuro-cognitive mind conditioning. Through her programs, hundreds of homemakers have launched independent art teaching careers from home, while students across India, USA, Canada, and Singapore have found clarity, confidence, and focus.
+              I am Usha Patta, a Mindful Empowerment Art Coach, Motivational Speaker and Trainer – IMPACT INTERNATIONAL, NLP Practitioner, Art Therapist and Meditation Trainer, passionate about transforming lives through mindset development, meditation, emotional wellbeing, motivation, creative learning and skill empowerment.
+            </p>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+              My mission is to help women, children and teenagers overcome personal challenges, discover their inner strengths, build confidence and lead happier, healthier and more purposeful lives. Through personalized one-to-one sessions, meditation programs, motivational training, school workshops, art-based learning and entrepreneurship development programs, I aim to create opportunities for personal growth, emotional wellbeing and financial independence.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <button
@@ -227,7 +247,7 @@ export function AboutPage({ onOpenModal }: PageProps) {
               </div>
               <h3 className="mt-5 text-xl font-bold">My Vision</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                To build a world of healthier, calmer minds; confident, financially independent women who support themselves and their families; and emotionally strong children who believe in their endless potential.
+                To create a society where individuals have healthier minds, women have confidence and financial independence, and children grow into focused, creative, confident and emotionally strong individuals.
               </p>
             </div>
 
@@ -235,9 +255,9 @@ export function AboutPage({ onOpenModal }: PageProps) {
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold text-primary-foreground">
                 <Brain className="h-6 w-6" />
               </div>
-              <h3 className="mt-5 text-xl font-bold">My Core Belief</h3>
+              <h3 className="mt-5 text-xl font-bold">My Mission</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                A skilled woman creates independence. An empowered child creates a brighter tomorrow. When we eliminate self-doubt and fear from the mind, creativity and purposeful achievement flow naturally.
+                To empower people through the right combination of mindset development, meditation, motivation, creative learning, emotional wellbeing and skill development. To help every individual discover their potential, overcome challenges and move towards a more balanced, confident and purposeful life.
               </p>
             </div>
 
@@ -245,11 +265,17 @@ export function AboutPage({ onOpenModal }: PageProps) {
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold/15 text-primary">
                 <Globe className="h-6 w-6" />
               </div>
-              <h3 className="mt-5 text-xl font-bold">My Global Mission</h3>
+              <h3 className="mt-5 text-xl font-bold">My Belief</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                Reaching students and mentees across geographical boundaries through live, interactive online cohorts. Whether in Hyderabad, New York, Toronto, or Singapore, the quality of care remains deeply personal.
+                A calm mind creates clarity. A confident mind creates possibilities. A skilled woman creates independence. An empowered child creates a brighter future.
               </p>
             </div>
+          </div>
+
+          <div className="mt-12 text-center">
+            <p className="font-display text-2xl font-bold text-gold tracking-wide">
+              &ldquo;EMPOWERING EVERY WOMAN TO PAINT HER PURPOSE AND FUTURE&rdquo;
+            </p>
           </div>
         </div>
       </section>

@@ -18,6 +18,13 @@ export function WhatsAppIcon({ className = "h-5 w-5" }: { className?: string }) 
 export const WA_NUMBER = "916300173482";
 
 export const PROGRAMS_LIST = [
+  "1. Mind Empowerment, Meditation & Personal Wellbeing",
+  "2. Women Empowerment & Emotional Wellbeing",
+  "3. Child & Teen Development",
+  "4. Motivational Speaking & School Training",
+  "5. Art Education & Women Skill Development",
+  "6. Women Entrepreneurship & Financial Independence (Business Expo)",
+  "7. Workshops, Seminars & Community Programs",
   "Turn Passion Into Profit — Basic Level",
   "Turn Passion Into Profit — Intermediate Level",
   "Turn Passion Into Profit — Advance Level (Career)",
@@ -25,9 +32,6 @@ export const PROGRAMS_LIST = [
   "Neuro Gym — 21-Day Mind & Sleep Challenge",
   "Neuro Gym — 1:1 Intensive Coaching",
   "Neuro Gym — Student & Youth Mind Mastery",
-  "Mind Empowerment & Meditation (1-on-1)",
-  "Women Entrepreneurship & Mentorship",
-  "Motivational Speaking & School Workshop",
   "General Inquiry / Free Discovery Call",
 ];
 

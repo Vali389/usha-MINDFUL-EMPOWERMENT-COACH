@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import {
   Sparkles, Award, Check, ArrowRight, Palette, Star, Brain, Heart,
-  Globe, ChevronDown, MessageCircle, Home as HomeIcon, Wallet, TrendingUp, Users
+  Globe, ChevronDown, MessageCircle, Home as HomeIcon, Wallet, TrendingUp, Users, Mic, Briefcase
 } from "lucide-react";
 import portraitImg from "../assets/usha_portrait.jpg";
 import logoImg from "../assets/usha_logo.jpg";
@@ -49,6 +49,105 @@ function SectionHead({
 export function HomePage({ onOpenModal }: PageProps) {
   const { navigate } = useRouter();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [serviceTab, setServiceTab] = useState("All");
+
+  const coreServices = [
+    {
+      num: "01",
+      cat: "Wellbeing",
+      icon: Brain,
+      title: "Mind Empowerment, Meditation & Personal Wellbeing",
+      sub: "Train Your Mind. Transform Your Life.",
+      desc: "Personalized one-to-one sessions and guided meditation programs for mental wellbeing, emotional balance, and inner peace.",
+      points: [
+        "Stress, anxiety & excessive overthinking",
+        "Focus, concentration & mental clarity",
+        "Sleep routines, memory & emotional balance",
+      ],
+    },
+    {
+      num: "02",
+      cat: "Women",
+      icon: Heart,
+      title: "Women Empowerment & Emotional Wellbeing",
+      sub: "Rediscover Identity, Confidence & Inner Strength",
+      desc: "Supportive 1:1 sessions and motivational programs for homemakers, career-break women, and aspiring entrepreneurs.",
+      points: [
+        "Overcome self-doubt & emotional challenges",
+        "Build self-worth & positive thinking",
+        "Courage to pursue personal & career goals",
+      ],
+    },
+    {
+      num: "03",
+      cat: "Youth",
+      icon: Users,
+      title: "Child & Teen Development",
+      sub: "Focused, Confident & Emotionally Strong Young Minds",
+      desc: "Interactive 1:1 and group programs using storytelling, creative exercises, games, and age-appropriate mindfulness.",
+      points: [
+        "Focus, concentration & memory development",
+        "Study skills, time management & goal setting",
+        "Leadership, communication & life skills",
+      ],
+    },
+    {
+      num: "04",
+      cat: "Youth",
+      icon: Mic,
+      title: "Motivational Speaking & School Training",
+      sub: "Inspiring Young Minds to Dream, Believe & Achieve",
+      desc: "Activity-oriented seminars and interactive workshops across schools, colleges, and educational institutions.",
+      points: [
+        "Motivation, goal setting & emotional intelligence",
+        "Child safety & cyber safety awareness",
+        "Real-life examples, stories & demonstrations",
+      ],
+    },
+    {
+      num: "05",
+      cat: "Women",
+      icon: Palette,
+      title: "Art Education & Women Skill Development",
+      sub: "Turning Creativity into Skills & Skills into Income",
+      desc: "Structured fine arts courses in drawing, shading, watercolours, acrylics, mandala art, and handwriting improvement.",
+      points: [
+        "Professional fine arts & traditional art forms",
+        "Train to conduct workshops & become an art trainer",
+        "Explore home-based income opportunities",
+      ],
+    },
+    {
+      num: "06",
+      cat: "Women",
+      icon: Briefcase,
+      title: "Women Entrepreneurship & Financial Independence",
+      sub: "Turning Talents into Opportunities · BUSINESS EXPO",
+      desc: "Training aspiring women entrepreneurs to launch home-based businesses, build personal brands, and market digitally.",
+      points: [
+        "Home-based business opportunities & branding",
+        "Digital platforms & product/service marketing",
+        "Business Expo participation & showcase",
+      ],
+    },
+    {
+      num: "07",
+      cat: "Community",
+      icon: Globe,
+      title: "Workshops, Seminars & Community Programs",
+      sub: "Customized Institutional & Group Training",
+      desc: "Tailored programs for schools, colleges, women associations, self-help groups, and entrepreneur communities.",
+      points: [
+        "Mindset, meditation & emotional wellbeing",
+        "Art education & practical skill development",
+        "Entrepreneurship & community empowerment",
+      ],
+    },
+  ];
+
+  const filteredServices = coreServices.filter(
+    (s) => serviceTab === "All" || s.cat === serviceTab
+  );
 
   const testimonials = [
     [
@@ -182,6 +281,91 @@ export function HomePage({ onOpenModal }: PageProps) {
               <Check className="h-5 w-5 text-primary" />
               <p className="text-sm font-bold">NLP Practitioner</p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SERVICES & PROGRAMS SECTION (DIRECTLY BELOW HERO) */}
+      <section id="services" className="border-t border-border bg-card/30 py-24">
+        <div className="mx-auto max-w-7xl px-5">
+          <SectionHead
+            eyebrow="My Services & Programs"
+            title={
+              <>
+                Programs That <span className="text-gold">Empower</span>
+              </>
+            }
+            sub="Personalized one-to-one sessions, guided meditation, art education, motivational school workshops, and women entrepreneurship programs."
+          />
+
+          {/* Filter Tabs */}
+          <div className="mb-12 flex flex-wrap justify-center gap-2.5">
+            {["All", "Wellbeing", "Women", "Youth", "Community"].map((tab) => (
+              <button
+                key={tab}
+                onClick={() => setServiceTab(tab)}
+                className={`rounded-full px-5 py-2 text-sm font-semibold transition ${
+                  serviceTab === tab
+                    ? "bg-gold text-primary-foreground shadow-gold"
+                    : "border border-border bg-card/60 text-muted-foreground hover:border-primary/40 hover:text-foreground"
+                }`}
+              >
+                {tab}
+              </button>
+            ))}
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {filteredServices.map((s) => (
+              <div
+                key={s.title}
+                className={`${card} flex flex-col justify-between animate-fadeup ${
+                  s.num === "07" && serviceTab === "All" ? "md:col-span-2 lg:col-span-3" : ""
+                }`}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-4">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold text-primary-foreground shadow-gold">
+                      <s.icon className="h-6 w-6" />
+                    </div>
+                    <span className="rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-bold text-primary">
+                      Program {s.num}
+                    </span>
+                  </div>
+                  <h3 className="mt-5 text-xl font-bold leading-snug">{s.title}</h3>
+                  <p className="mt-1.5 text-xs font-semibold text-primary">{s.sub}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
+                  <ul className="mt-5 space-y-2 text-sm text-muted-foreground">
+                    {s.points.map((p) => (
+                      <li key={p} className="flex items-start gap-2">
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                        <span>{p}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="mt-7 flex items-center justify-between border-t border-border/70 pt-5">
+                  <button
+                    onClick={() => onOpenModal(s.title)}
+                    className="inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:text-gold transition"
+                  >
+                    Enquire Now <ArrowRight className="h-4 w-4" />
+                  </button>
+                  <button
+                    onClick={() => navigate("/services")}
+                    className="text-xs font-semibold text-muted-foreground hover:text-foreground transition"
+                  >
+                    Full Details →
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-14 text-center">
+            <button onClick={() => navigate("/services")} className={goldBtn}>
+              Explore All Programs &amp; Neuro Gym <ArrowRight className="h-4 w-4" />
+            </button>
           </div>
         </div>
       </section>
