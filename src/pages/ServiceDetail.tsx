@@ -13,6 +13,7 @@ import {
 import { CORE_SERVICES, type CoreService } from "../data/services";
 import { useRouter } from "../context/RouterContext";
 import { WhatsAppIcon, WA_NUMBER } from "../components/EnrollmentForm";
+import { PageHero } from "../components/PageHero";
 import counselingImg from "../assets/usha_counseling.jpg";
 import speakingImg from "../assets/usha_speaking.jpg";
 
@@ -38,31 +39,23 @@ export function ServiceDetailPage({ slug, onOpenModal }: ServiceDetailProps) {
     CORE_SERVICES[(currentIndex - 1 + CORE_SERVICES.length) % CORE_SERVICES.length];
   const nextService = CORE_SERVICES[(currentIndex + 1) % CORE_SERVICES.length];
 
-  const Icon = service.icon;
   const waHref = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(
     `Hello Usha, I would like detailed information and enrollment options for: ${service.title}.`
   )}`;
 
   return (
-    <div className="pt-24 pb-24">
-      {/* FULL-WIDTH HERO BANNER WITH CUSTOM GENERATED SERVICE IMAGE */}
-      <section className="relative overflow-hidden border-b border-border/80 bg-background">
-        <div className="pointer-events-none absolute inset-0">
-          <img
-            src={service.image}
-            alt={service.title}
-            className="h-full w-full object-cover opacity-25 blur-[2px] scale-105"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-background/90 via-background/80 to-background" />
-          <div className="absolute -top-24 left-1/2 h-[420px] w-[420px] -translate-x-1/2 rounded-full bg-gold/15 blur-[130px]" />
-        </div>
-
-        <div className="relative mx-auto max-w-7xl px-5 py-14 sm:py-20">
-          {/* Breadcrumb & Back */}
-          <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+    <div className="pb-24">
+      {/* FULL-BLEED CINEMATIC HERO BANNER USING THIS SERVICE'S GENERATED IMAGE */}
+      <PageHero
+        image={service.image}
+        label={`Program ${service.num} · ${service.cat}`}
+        title={service.title}
+        subtitle={`${service.tagline} — ${service.shortDesc}`}
+        breadcrumb={
+          <div className="flex flex-wrap items-center justify-between gap-4">
             <button
               onClick={() => navigate("/services")}
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-card/80 px-4 py-2 text-xs font-semibold text-muted-foreground transition hover:border-primary/50 hover:text-foreground"
+              className="inline-flex items-center gap-2 rounded-full border border-border bg-card/80 px-4 py-2 text-xs font-semibold text-muted-foreground backdrop-blur-sm transition hover:border-primary/50 hover:text-foreground"
             >
               <ArrowLeft className="h-3.5 w-3.5 text-primary" />
               Back to All Services
@@ -80,63 +73,27 @@ export function ServiceDetailPage({ slug, onOpenModal }: ServiceDetailProps) {
               <span className="text-primary font-semibold">Program {service.num}</span>
             </div>
           </div>
-
-          <div className="grid gap-12 lg:grid-cols-[1.15fr_1fr] items-center">
-            <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-primary">
-                <Sparkles className="h-3.5 w-3.5" />
-                Program {service.num} · {service.cat}
-              </span>
-              <h1 className="mt-5 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl leading-tight">
-                {service.title}
-              </h1>
-              <p className="mt-3 text-lg font-semibold text-gold">{service.tagline}</p>
-              <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
-                {service.shortDesc}
-              </p>
-
-              <div className="mt-8 flex flex-wrap gap-3.5">
-                <button
-                  onClick={() => onOpenModal(service.title)}
-                  className={goldBtn}
-                >
-                  Enroll in This Program <ArrowRight className="h-4 w-4" />
-                </button>
-                <a
-                  href={waHref}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-7 py-3.5 text-sm font-bold text-white shadow-[0_4px_20px_rgba(37,211,102,0.35)] transition hover:bg-[#20ba5a] hover:scale-[1.03]"
-                >
-                  <WhatsAppIcon className="h-5 w-5" />
-                  Chat on WhatsApp
-                </a>
-              </div>
-            </div>
-
-            {/* Featured Generated Image Frame */}
-            <div className="relative mx-auto w-full max-w-lg">
-              <div className="absolute -inset-3 rounded-3xl bg-gold opacity-40 blur-2xl" />
-              <div className="relative overflow-hidden rounded-3xl border-2 border-primary/60 bg-card p-2 shadow-gold">
-                <img
-                  src={service.image}
-                  alt={service.title}
-                  className="aspect-[16/11] w-full rounded-2xl object-cover"
-                />
-                <div className="mt-3 flex items-center justify-between px-2 pb-1 text-xs">
-                  <span className="inline-flex items-center gap-2 font-semibold text-foreground">
-                    <Icon className="h-4 w-4 text-primary" />
-                    Usha Patta · Mindful Empowerment
-                  </span>
-                  <span className="rounded-full bg-primary/15 px-2.5 py-0.5 font-bold text-primary">
-                    Program {service.num}
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+        }
+        actions={
+          <>
+            <button
+              onClick={() => onOpenModal(service.title)}
+              className={goldBtn}
+            >
+              Enroll in This Program <ArrowRight className="h-4 w-4" />
+            </button>
+            <a
+              href={waHref}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-7 py-3.5 text-sm font-bold text-white shadow-[0_4px_20px_rgba(37,211,102,0.35)] transition hover:bg-[#20ba5a] hover:scale-[1.03]"
+            >
+              <WhatsAppIcon className="h-5 w-5" />
+              Chat on WhatsApp
+            </a>
+          </>
+        }
+      />
 
       {/* MAIN CONTENT BODY */}
       <section className="mx-auto max-w-7xl px-5 py-16">

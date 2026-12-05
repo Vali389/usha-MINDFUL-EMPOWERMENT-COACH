@@ -1,9 +1,11 @@
 import React, { useState } from "react";
 import {
-  Sparkles, Mail, Phone, MapPin, Globe, ChevronDown, Clock, ShieldCheck, Heart
+  Sparkles, Mail, Phone, MapPin, Globe, ChevronDown, Clock, ShieldCheck, Heart, ArrowRight
 } from "lucide-react";
 import { EnrollmentForm, WhatsAppIcon, WA_NUMBER } from "../components/EnrollmentForm";
-import bgContact from "../assets/bg-contact.svg";
+import { PageHero } from "../components/PageHero";
+import heroContactImg from "../assets/hero_contact.jpg";
+import { useRouter } from "../context/RouterContext";
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
@@ -15,6 +17,7 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 }
 
 export function ContactPage() {
+  const { navigate } = useRouter();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const contactCards = [
@@ -68,29 +71,36 @@ export function ContactPage() {
   ];
 
   return (
-    <div className="pt-28 pb-20">
-      {/* HEADER WITH THEMED BACKGROUND BANNER */}
-      <section className="relative mx-auto max-w-7xl px-5 py-16 text-center overflow-hidden">
-        {/* Themed SVG Background Graphic */}
-        <div
-          className="pointer-events-none absolute inset-0 -top-10 opacity-60 bg-center bg-cover bg-no-repeat mix-blend-screen"
-          style={{ backgroundImage: `url(${bgContact})` }}
-        />
-        <div className="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[500px] w-[500px] rounded-full bg-gold/10 blur-[140px]" />
-
-        <div className="relative">
-          <Eyebrow>Direct Contact &amp; Enrollment</Eyebrow>
-          <h1 className="mt-5 text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
-            Get in Touch &amp; <span className="text-gold">Enroll</span>
-          </h1>
-          <p className="mt-4 max-w-2xl mx-auto text-base sm:text-lg text-muted-foreground leading-relaxed">
-            Have questions or ready to begin? Complete the form below to connect directly with Usha Patta on WhatsApp, or reach out through our official channels.
-          </p>
-        </div>
-      </section>
+    <div className="pb-20">
+      {/* EDITORIAL PAGE HERO WITH FULL-BLEED GENERATED BACKGROUND */}
+      <PageHero
+        image={heroContactImg}
+        label="Direct Contact & Enrollment"
+        title="Get in Touch &"
+        highlight="Enroll"
+        subtitle="Have questions or ready to begin? Complete the enrollment form below to connect directly with Usha Patta on WhatsApp, or reach out through our official channels."
+        actions={
+          <>
+            <a
+              href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Hello Usha, I would like to enquire about your programs.")}`}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-semibold text-primary-foreground shadow-gold transition hover:scale-[1.03] hover:brightness-110"
+            >
+              Chat on WhatsApp <ArrowRight className="h-4 w-4" />
+            </a>
+            <button
+              onClick={() => navigate("/services")}
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-background/50 px-7 py-3.5 text-sm font-semibold text-foreground backdrop-blur-sm transition hover:border-primary hover:text-primary"
+            >
+              Explore 7 Programs
+            </button>
+          </>
+        }
+      />
 
       {/* FORM + CONTACT INFO GRID */}
-      <section className="mx-auto max-w-7xl px-5 py-8">
+      <section className="mx-auto max-w-7xl px-5 pt-16 pb-8">
         <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr] items-start">
           {/* ENROLLMENT FORM */}
           <div className="rounded-3xl border border-primary/40 bg-card p-6 sm:p-10 shadow-gold">

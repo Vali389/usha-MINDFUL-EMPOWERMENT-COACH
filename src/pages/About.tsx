@@ -6,9 +6,10 @@ import {
 import portraitImg from "../assets/usha_portrait.jpg";
 import counselingImg from "../assets/usha_counseling.jpg";
 import speakingImg from "../assets/usha_speaking.jpg";
-import bgAbout from "../assets/bg-about.svg";
+import heroAboutImg from "../assets/hero_about.jpg";
 import { useRouter } from "../context/RouterContext";
 import { WhatsAppIcon } from "../components/EnrollmentForm";
+import { PageHero } from "../components/PageHero";
 
 interface PageProps {
   onOpenModal: (course?: string) => void;
@@ -53,26 +54,43 @@ export function AboutPage({ onOpenModal }: PageProps) {
   ];
 
   return (
-    <div className="pt-28 pb-20">
-      {/* ABOUT HERO WITH BESPOKE GOLD THEME BACKGROUND */}
-      <section className="relative mx-auto max-w-7xl px-5 py-16 overflow-hidden">
-        {/* Themed SVG Background Graphic */}
-        <div
-          className="pointer-events-none absolute inset-0 -top-10 opacity-60 bg-center bg-cover bg-no-repeat mix-blend-screen"
-          style={{ backgroundImage: `url(${bgAbout})` }}
-        />
-        <div className="pointer-events-none absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[500px] w-[500px] rounded-full bg-gold/10 blur-[130px]" />
+    <div className="pb-20">
+      {/* EDITORIAL PAGE HERO WITH FULL-BLEED GENERATED BACKGROUND */}
+      <PageHero
+        image={heroAboutImg}
+        label="The Mind Behind The Movement"
+        title="Meet"
+        highlight="Usha Patta"
+        subtitle="Mindful Empowerment Coach & Art Mentor — Empowering Minds. Transforming Lives. Creating Independent Futures."
+        actions={
+          <>
+            <button
+              onClick={() => onOpenModal("Personal Coaching with Usha")}
+              className={goldBtn}
+            >
+              Book 1:1 Session <ArrowRight className="h-4 w-4" />
+            </button>
+            <a
+              href="https://wa.me/916300173482?text=Hello%20Usha%2C%20I%20would%20like%20to%20connect%20and%20know%20more%20about%20your%20journey."
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-background/50 px-7 py-3.5 text-sm font-semibold text-foreground backdrop-blur-sm transition hover:border-primary hover:text-primary"
+            >
+              <WhatsAppIcon className="h-4 w-4" /> Chat on WhatsApp
+            </a>
+          </>
+        }
+      />
 
+      {/* BIOGRAPHY & PORTRAIT SECTION */}
+      <section className="relative mx-auto max-w-7xl px-5 py-20">
         <div className="relative grid gap-12 lg:grid-cols-[1.1fr_1fr] items-center">
           <div>
-            <Eyebrow>The Mind Behind The Movement</Eyebrow>
-            <h1 className="mt-5 text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
-              Meet <span className="text-gold">Usha Patta</span>
-            </h1>
-            <p className="mt-3 text-lg font-medium text-primary">
-              Mindful Empowerment Coach &amp; Art Mentor
-            </p>
-            <div className="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
+            <Eyebrow>About Me</Eyebrow>
+            <h2 className="mt-5 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
+              Mindful Empowerment Coach &amp; <span className="text-gold">Art Mentor</span>
+            </h2>
+            <div className="mt-5 flex flex-wrap gap-2 text-xs font-semibold">
               {[
                 "Motivational Speaker",
                 "NLP Practitioner",
@@ -98,22 +116,6 @@ export function AboutPage({ onOpenModal }: PageProps) {
             <p className="mt-4 text-base leading-relaxed text-muted-foreground">
               My mission is to help women, children and teenagers overcome personal challenges, discover their inner strengths, build confidence and lead happier, healthier and more purposeful lives. Through personalized one-to-one sessions, meditation programs, motivational training, school workshops, art-based learning and entrepreneurship development programs, I aim to create opportunities for personal growth, emotional wellbeing and financial independence.
             </p>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <button
-                onClick={() => onOpenModal("Personal Coaching with Usha")}
-                className={goldBtn}
-              >
-                Book 1:1 Session <ArrowRight className="h-4 w-4" />
-              </button>
-              <a
-                href="https://wa.me/916300173482?text=Hello%20Usha%2C%20I%20would%20like%20to%20connect%20and%20know%20more%20about%20your%20journey."
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-primary/40 bg-card px-7 py-3.5 text-sm font-semibold text-foreground transition hover:bg-primary/10"
-              >
-                <WhatsAppIcon className="h-4 w-4" /> Chat on WhatsApp
-              </a>
-            </div>
           </div>
 
           <div className="relative mx-auto w-full max-w-md">

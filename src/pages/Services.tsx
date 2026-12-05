@@ -5,7 +5,8 @@ import {
 } from "lucide-react";
 import { useRouter } from "../context/RouterContext";
 import { CORE_SERVICES } from "../data/services";
-import bgServices from "../assets/bg-services.svg";
+import { PageHero } from "../components/PageHero";
+import heroServicesImg from "../assets/hero_services.jpg";
 
 interface PageProps {
   onOpenModal: (course?: string) => void;
@@ -155,29 +156,34 @@ export function ServicesPage({ onOpenModal }: PageProps) {
   ];
 
   return (
-    <div className="pt-28 pb-20">
-      {/* PAGE HEADER WITH THEMED BACKGROUND BANNER */}
-      <section className="relative mx-auto max-w-7xl px-5 py-16 text-center overflow-hidden">
-        {/* Themed SVG Background Graphic */}
-        <div
-          className="pointer-events-none absolute inset-0 -top-10 opacity-60 bg-center bg-cover bg-no-repeat mix-blend-screen"
-          style={{ backgroundImage: `url(${bgServices})` }}
-        />
-        <div className="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[500px] w-[500px] rounded-full bg-gold/10 blur-[140px]" />
-
-        <div className="relative">
-          <Eyebrow>Comprehensive Programs</Eyebrow>
-          <h1 className="mt-5 text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
-            Programs That <span className="text-gold">Empower</span>
-          </h1>
-          <p className="mt-4 max-w-2xl mx-auto text-base sm:text-lg text-muted-foreground leading-relaxed">
-            From launching a home-based art career to conditioning your brain for deep calm and focus — explore the full spectrum of programs offered by Usha Patta.
-          </p>
-        </div>
-      </section>
+    <div className="pb-20">
+      {/* EDITORIAL PAGE HERO WITH FULL-BLEED GENERATED BACKGROUND */}
+      <PageHero
+        image={heroServicesImg}
+        label="Comprehensive Programs"
+        title="Programs That"
+        highlight="Empower"
+        subtitle="From launching a home-based art career to conditioning your brain for deep calm and focus — explore the full spectrum of 7 core programs offered by Usha Patta."
+        actions={
+          <>
+            <button
+              onClick={() => onOpenModal("Services Page Consultation")}
+              className={goldBtn}
+            >
+              Enroll Now <ArrowRight className="h-4 w-4" />
+            </button>
+            <button
+              onClick={() => navigate("/contact")}
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-background/50 px-7 py-3.5 text-sm font-semibold text-foreground backdrop-blur-sm transition hover:border-primary hover:text-primary"
+            >
+              Book Free Consultation
+            </button>
+          </>
+        }
+      />
 
       {/* SECTION 1: PASSION INTO PROFIT */}
-      <section id="profit" className="mx-auto max-w-7xl px-5 py-16 border-t border-border/80">
+      <section id="profit" className="mx-auto max-w-7xl px-5 py-20">
         <SectionHead
           eyebrow="Art Teacher & Career Training"
           title={
